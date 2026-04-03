@@ -2,7 +2,9 @@
 
 namespace Omisai\Identigo\Model;
 
-interface ModelInterface
+use ArrayAccess;
+
+interface ModelInterface extends ArrayAccess
 {
     /**
      * The original name of the model.
