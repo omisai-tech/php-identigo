@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: 📖 Documentation Issue
-    url: https://github.com/omisai-tech/<package_name>/blob/master/README.md
+    url: https://github.com/omisai-tech/php-identigo/blob/master/README.md
     about: For documentation issues, please check the README first
   - name: 💬 General Discussion
-    url: https://github.com/omisai-tech/<package_name>/discussions
+    url: https://github.com/omisai-tech/php-identigo/discussions
     about: For general questions, ideas, or discussions
   - name: 🆘 Security Issue
-    url: https://github.com/omisai-tech/<package_name>/security/advisories/new
+    url: https://github.com/omisai-tech/php-identigo/security/advisories/new
     about: For security vulnerabilities, please use the security advisory form
