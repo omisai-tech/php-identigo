@@ -3,3 +3,4 @@ composer.lock
 .vscode/
 AGENTS.md
 /.agents
+.phpunit.cache
