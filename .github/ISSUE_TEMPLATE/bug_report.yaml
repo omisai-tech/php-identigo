@@ -20,7 +20,7 @@ body:
     id: version
     attributes:
       label: Package Version
-      description: What version of <package_name> are you using? Run `composer show <package_name>` or check your composer.lock.
+      description: What version of php-identigo are you using? Run `composer show php-identigo` or check your composer.lock.
       placeholder: "e.g., v1.0.0 or commit hash"
     validations:
       required: true
