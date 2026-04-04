@@ -14,7 +14,7 @@ use GuzzleHttp\Utils;
 use Omisai\Identigo\ApiException;
 use Omisai\Identigo\Configuration;
 use Omisai\Identigo\HeaderSelector;
-use Omisai\Identigo\Model\GetTokenByHash200Response;
+use Omisai\Identigo\Model\TokenByHashResponse;
 use Omisai\Identigo\Model\GetTokenByHashRequest;
 use Omisai\Identigo\Model\SandboxValidateToken200Response;
 use Omisai\Identigo\Model\ValidationError;
@@ -108,7 +108,7 @@ class AuthenticationApi
      * @param  GetTokenByHashRequest  $get_token_by_hash_request  get_token_by_hash_request (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getTokenByHash'] to see the possible values for this operation
      *
-     * @return GetTokenByHash200Response|ValidationError[]
+     * @return TokenByHashResponse|ValidationError[]
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */
@@ -127,7 +127,7 @@ class AuthenticationApi
      * @param  GetTokenByHashRequest  $get_token_by_hash_request  (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['getTokenByHash'] to see the possible values for this operation
      *
-     * @return array of \OpenAPI\Client\Model\GetTokenByHash200Response|\OpenAPI\Client\Model\ValidationError[], HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\TokenByHashResponse|\OpenAPI\Client\Model\ValidationError[], HTTP status code, HTTP response headers (array of strings)
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */
@@ -160,7 +160,7 @@ class AuthenticationApi
             switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Omisai\Identigo\Model\GetTokenByHash200Response',
+                        '\Omisai\Identigo\Model\TokenByHashResponse',
                         $request,
                         $response,
                     );
@@ -186,7 +186,7 @@ class AuthenticationApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Omisai\Identigo\Model\GetTokenByHash200Response',
+                '\Omisai\Identigo\Model\TokenByHashResponse',
                 $request,
                 $response,
             );
@@ -195,7 +195,7 @@ class AuthenticationApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Omisai\Identigo\Model\GetTokenByHash200Response',
+                        '\Omisai\Identigo\Model\TokenByHashResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -248,7 +248,7 @@ class AuthenticationApi
      */
     public function getTokenByHashAsyncWithHttpInfo($get_token_by_hash_request, string $contentType = self::contentTypes['getTokenByHash'][0])
     {
-        $returnType = '\Omisai\Identigo\Model\GetTokenByHash200Response';
+        $returnType = '\Omisai\Identigo\Model\TokenByHashResponse';
         $request = $this->getTokenByHashRequest($get_token_by_hash_request, $contentType);
 
         return $this->client
@@ -381,7 +381,7 @@ class AuthenticationApi
      * @param  GetTokenByHashRequest  $get_token_by_hash_request  get_token_by_hash_request (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['sandboxGetTokenByHash'] to see the possible values for this operation
      *
-     * @return GetTokenByHash200Response|ValidationError[]
+     * @return TokenByHashResponse|ValidationError[]
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */
@@ -400,7 +400,7 @@ class AuthenticationApi
      * @param  GetTokenByHashRequest  $get_token_by_hash_request  (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['sandboxGetTokenByHash'] to see the possible values for this operation
      *
-     * @return array of \OpenAPI\Client\Model\GetTokenByHash200Response|\OpenAPI\Client\Model\ValidationError[], HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\TokenByHashResponse|\OpenAPI\Client\Model\ValidationError[], HTTP status code, HTTP response headers (array of strings)
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */
@@ -433,7 +433,7 @@ class AuthenticationApi
             switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Omisai\Identigo\Model\GetTokenByHash200Response',
+                        '\Omisai\Identigo\Model\TokenByHashResponse',
                         $request,
                         $response,
                     );
@@ -459,7 +459,7 @@ class AuthenticationApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Omisai\Identigo\Model\GetTokenByHash200Response',
+                '\Omisai\Identigo\Model\TokenByHashResponse',
                 $request,
                 $response,
             );
@@ -468,7 +468,7 @@ class AuthenticationApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Omisai\Identigo\Model\GetTokenByHash200Response',
+                        '\Omisai\Identigo\Model\TokenByHashResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -521,7 +521,7 @@ class AuthenticationApi
      */
     public function sandboxGetTokenByHashAsyncWithHttpInfo($get_token_by_hash_request, string $contentType = self::contentTypes['sandboxGetTokenByHash'][0])
     {
-        $returnType = '\Omisai\Identigo\Model\GetTokenByHash200Response';
+        $returnType = '\Omisai\Identigo\Model\TokenByHashResponse';
         $request = $this->sandboxGetTokenByHashRequest($get_token_by_hash_request, $contentType);
 
         return $this->client

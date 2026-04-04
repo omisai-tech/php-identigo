@@ -1,4 +1,4 @@
-# # GetTokenByHash200Response
+# # TokenByHashResponse
 
 ## Properties
 

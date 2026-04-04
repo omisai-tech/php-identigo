@@ -5,7 +5,7 @@ namespace Omisai\Identigo\Model;
 use ArrayAccess;
 use Omisai\Identigo\ObjectSerializer;
 
-class GetTokenByHash200Response implements \JsonSerializable, ArrayAccess, ModelInterface
+class TokenByHashResponse implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 

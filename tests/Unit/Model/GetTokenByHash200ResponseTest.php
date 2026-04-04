@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-use Omisai\Identigo\Model\GetTokenByHash200Response;
+use Omisai\Identigo\Model\TokenByHashResponse;
 
 it('can be constructed empty', function () {
-    expect((new GetTokenByHash200Response)->getToken())->toBeNull();
+    expect((new TokenByHashResponse)->getToken())->toBeNull();
 });
 
 it('returns correct model name', function () {
-    expect((new GetTokenByHash200Response)->getModelName())->toBe('getTokenByHash_200_response');
+    expect((new TokenByHashResponse)->getModelName())->toBe('getTokenByHash_200_response');
 });
 
 it('has correct static metadata', function () {
-    expect(GetTokenByHash200Response::openAPITypes())->toHaveKey('token')
-        ->and(GetTokenByHash200Response::openAPIFormats())->toHaveKey('token')
-        ->and(GetTokenByHash200Response::attributeMap())->toHaveKey('token')
-        ->and(GetTokenByHash200Response::setters())->toHaveKey('token')
-        ->and(GetTokenByHash200Response::getters())->toHaveKey('token')
-        ->and(GetTokenByHash200Response::isNullable('token'))->toBeFalse();
+    expect(TokenByHashResponse::openAPITypes())->toHaveKey('token')
+        ->and(TokenByHashResponse::openAPIFormats())->toHaveKey('token')
+        ->and(TokenByHashResponse::attributeMap())->toHaveKey('token')
+        ->and(TokenByHashResponse::setters())->toHaveKey('token')
+        ->and(TokenByHashResponse::getters())->toHaveKey('token')
+        ->and(TokenByHashResponse::isNullable('token'))->toBeFalse();
 });
 
 it('sets and gets token', function () {
-    $model = new GetTokenByHash200Response;
+    $model = new TokenByHashResponse;
     $result = $model->setToken('jwt-token-value');
 
     expect($result)->toBe($model)
@@ -30,19 +30,19 @@ it('sets and gets token', function () {
 });
 
 it('throws when setting null token', function () {
-    (new GetTokenByHash200Response)->setToken(null);
+    (new TokenByHashResponse)->setToken(null);
 })->throws(\InvalidArgumentException::class);
 
 it('listInvalidProperties returns empty array for valid model', function () {
-    expect((new GetTokenByHash200Response)->listInvalidProperties())->toBeArray()->toBeEmpty();
+    expect((new TokenByHashResponse)->listInvalidProperties())->toBeArray()->toBeEmpty();
 });
 
 it('valid returns true', function () {
-    expect((new GetTokenByHash200Response)->valid())->toBeTrue();
+    expect((new TokenByHashResponse)->valid())->toBeTrue();
 });
 
 it('supports ArrayAccess', function () {
-    $model = new GetTokenByHash200Response;
+    $model = new TokenByHashResponse;
     $model->offsetSet('token', 'abc');
 
     expect($model->offsetExists('token'))->toBeTrue()
@@ -54,7 +54,7 @@ it('supports ArrayAccess', function () {
 });
 
 it('jsonSerialize and __toString work', function () {
-    $model = new GetTokenByHash200Response;
+    $model = new TokenByHashResponse;
     $model->setToken('my-token');
 
     expect($model->jsonSerialize())->toBeObject();
@@ -62,19 +62,19 @@ it('jsonSerialize and __toString work', function () {
 });
 
 it('toHeaderValue returns JSON string', function () {
-    expect(json_decode((new GetTokenByHash200Response)->toHeaderValue()))->not->toBeNull();
+    expect(json_decode((new TokenByHashResponse)->toHeaderValue()))->not->toBeNull();
 });
 
 it('static setters returns array', function () {
-    expect(GetTokenByHash200Response::setters())->toBeArray();
+    expect(TokenByHashResponse::setters())->toBeArray();
 });
 
 it('isNullableSetToNull returns false', function () {
-    expect((new GetTokenByHash200Response)->isNullableSetToNull('token'))->toBeFalse();
+    expect((new TokenByHashResponse)->isNullableSetToNull('token'))->toBeFalse();
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\GetTokenByHash200Response;
+    $model = new \Omisai\Identigo\Model\TokenByHashResponse;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

@@ -14,7 +14,7 @@ All URIs are relative to https://api.identigo.hu, except if the operation define
 ## `getTokenByHash()`
 
 ```php
-getTokenByHash($get_token_by_hash_request): \Omisai\Identigo\Model\GetTokenByHash200Response
+getTokenByHash($get_token_by_hash_request): \Omisai\Identigo\Model\TokenByHashResponse
 ```
 
 Token generálása a regisztrált hash segítségével.
@@ -52,7 +52,7 @@ try {
 
 ### Return type
 
-[**\Omisai\Identigo\Model\GetTokenByHash200Response**](../Model/GetTokenByHash200Response.md)
+[**\Omisai\Identigo\Model\TokenByHashResponse**](../Model/TokenByHashResponse.md)
 
 ### Authorization
 
@@ -70,7 +70,7 @@ No authorization required
 ## `sandboxGetTokenByHash()`
 
 ```php
-sandboxGetTokenByHash($get_token_by_hash_request): \Omisai\Identigo\Model\GetTokenByHash200Response
+sandboxGetTokenByHash($get_token_by_hash_request): \Omisai\Identigo\Model\TokenByHashResponse
 ```
 
 SANDBOX - Token generálása a regisztrált hash segítségével - TESZT.
@@ -108,7 +108,7 @@ try {
 
 ### Return type
 
-[**\Omisai\Identigo\Model\GetTokenByHash200Response**](../Model/GetTokenByHash200Response.md)
+[**\Omisai\Identigo\Model\TokenByHashResponse**](../Model/TokenByHashResponse.md)
 
 ### Authorization
 
