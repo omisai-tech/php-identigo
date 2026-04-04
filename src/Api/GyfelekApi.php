@@ -18,7 +18,7 @@ use Omisai\Identigo\Model\Checksum;
 use Omisai\Identigo\Model\Partner;
 use Omisai\Identigo\Model\PartnerInsert;
 use Omisai\Identigo\Model\PartnerUpdate;
-use Omisai\Identigo\Model\RemovePartnerById200Response;
+use Omisai\Identigo\Model\PartnerByIdResponse;
 use Omisai\Identigo\Model\ValidationError;
 use Omisai\Identigo\ObjectSerializer;
 use Psr\Http\Message\RequestInterface;
@@ -1613,7 +1613,7 @@ class GyfelekApi
      * @param  string  $partner_id  Ügyfél azonosító (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['removePartnerById'] to see the possible values for this operation
      *
-     * @return RemovePartnerById200Response
+    * @return PartnerByIdResponse
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */
@@ -1632,7 +1632,7 @@ class GyfelekApi
      * @param  string  $partner_id  Ügyfél azonosító (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['removePartnerById'] to see the possible values for this operation
      *
-     * @return array of \OpenAPI\Client\Model\RemovePartnerById200Response, HTTP status code, HTTP response headers (array of strings)
+    * @return array of \OpenAPI\Client\Model\PartnerByIdResponse, HTTP status code, HTTP response headers (array of strings)
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */
@@ -1665,7 +1665,7 @@ class GyfelekApi
             switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Omisai\Identigo\Model\RemovePartnerById200Response',
+                        '\Omisai\Identigo\Model\PartnerByIdResponse',
                         $request,
                         $response,
                     );
@@ -1685,7 +1685,7 @@ class GyfelekApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Omisai\Identigo\Model\RemovePartnerById200Response',
+                '\Omisai\Identigo\Model\PartnerByIdResponse',
                 $request,
                 $response,
             );
@@ -1694,7 +1694,7 @@ class GyfelekApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Omisai\Identigo\Model\RemovePartnerById200Response',
+                        '\Omisai\Identigo\Model\PartnerByIdResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1739,7 +1739,7 @@ class GyfelekApi
      */
     public function removePartnerByIdAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['removePartnerById'][0])
     {
-        $returnType = '\Omisai\Identigo\Model\RemovePartnerById200Response';
+            $returnType = '\Omisai\Identigo\Model\PartnerByIdResponse';
         $request = $this->removePartnerByIdRequest($partner_id, $contentType);
 
         return $this->client

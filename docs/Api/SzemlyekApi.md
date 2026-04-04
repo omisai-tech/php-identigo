@@ -198,7 +198,7 @@ try {
 ## `removePersonById()`
 
 ```php
-removePersonById($partner_id, $person_id): \Omisai\Identigo\Model\RemovePartnerById200Response
+removePersonById($partner_id, $person_id): \Omisai\Identigo\Model\PartnerByIdResponse
 ```
 
 Ügyfélhez tartozó személy törlése.
@@ -240,7 +240,7 @@ try {
 
 ### Return type
 
-[**\Omisai\Identigo\Model\RemovePartnerById200Response**](../Model/RemovePartnerById200Response.md)
+[**\Omisai\Identigo\Model\PartnerByIdResponse**](../Model/PartnerByIdResponse.md)
 
 ### Authorization
 

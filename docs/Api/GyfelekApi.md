@@ -329,7 +329,7 @@ try {
 ## `removePartnerById()`
 
 ```php
-removePartnerById($partner_id): \Omisai\Identigo\Model\RemovePartnerById200Response
+removePartnerById($partner_id): \Omisai\Identigo\Model\PartnerByIdResponse
 ```
 
 Ügyfél és az adatok törlése, feltöltött dokumentumok és logok.
@@ -369,7 +369,7 @@ try {
 
 ### Return type
 
-[**\Omisai\Identigo\Model\RemovePartnerById200Response**](../Model/RemovePartnerById200Response.md)
+[**\Omisai\Identigo\Model\PartnerByIdResponse**](../Model/PartnerByIdResponse.md)
 
 ### Authorization
 

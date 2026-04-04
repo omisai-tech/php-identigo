@@ -17,7 +17,7 @@ use Omisai\Identigo\HeaderSelector;
 use Omisai\Identigo\Model\Person;
 use Omisai\Identigo\Model\PersonInsert;
 use Omisai\Identigo\Model\PersonUpdate;
-use Omisai\Identigo\Model\RemovePartnerById200Response;
+use Omisai\Identigo\Model\PartnerByIdResponse;
 use Omisai\Identigo\Model\ValidationError;
 use Omisai\Identigo\ObjectSerializer;
 use Psr\Http\Message\RequestInterface;
@@ -986,7 +986,7 @@ class SzemlyekApi
      * @param  string  $person_id  Személy azonosító (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['removePersonById'] to see the possible values for this operation
      *
-     * @return RemovePartnerById200Response
+    * @return PartnerByIdResponse
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */
@@ -1006,7 +1006,7 @@ class SzemlyekApi
      * @param  string  $person_id  Személy azonosító (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['removePersonById'] to see the possible values for this operation
      *
-     * @return array of \OpenAPI\Client\Model\RemovePartnerById200Response, HTTP status code, HTTP response headers (array of strings)
+    * @return array of \OpenAPI\Client\Model\PartnerByIdResponse, HTTP status code, HTTP response headers (array of strings)
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */
@@ -1039,7 +1039,7 @@ class SzemlyekApi
             switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Omisai\Identigo\Model\RemovePartnerById200Response',
+                        '\Omisai\Identigo\Model\PartnerByIdResponse',
                         $request,
                         $response,
                     );
@@ -1059,7 +1059,7 @@ class SzemlyekApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Omisai\Identigo\Model\RemovePartnerById200Response',
+                '\Omisai\Identigo\Model\PartnerByIdResponse',
                 $request,
                 $response,
             );
@@ -1068,7 +1068,7 @@ class SzemlyekApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Omisai\Identigo\Model\RemovePartnerById200Response',
+                        '\Omisai\Identigo\Model\PartnerByIdResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1115,7 +1115,7 @@ class SzemlyekApi
      */
     public function removePersonByIdAsyncWithHttpInfo($partner_id, $person_id, string $contentType = self::contentTypes['removePersonById'][0])
     {
-        $returnType = '\Omisai\Identigo\Model\RemovePartnerById200Response';
+            $returnType = '\Omisai\Identigo\Model\PartnerByIdResponse';
         $request = $this->removePersonByIdRequest($partner_id, $person_id, $contentType);
 
         return $this->client

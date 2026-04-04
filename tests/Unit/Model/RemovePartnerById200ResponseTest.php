@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-use Omisai\Identigo\Model\RemovePartnerById200Response;
+use Omisai\Identigo\Model\PartnerByIdResponse;
 
 it('can be constructed empty', function () {
-    expect((new RemovePartnerById200Response)->getSuccess())->toBeNull();
+    expect((new PartnerByIdResponse)->getSuccess())->toBeNull();
 });
 
 it('returns correct model name', function () {
-    expect((new RemovePartnerById200Response)->getModelName())->toBe('removePartnerById_200_response');
+    expect((new PartnerByIdResponse)->getModelName())->toBe('removePartnerById_200_response');
 });
 
 it('has correct static metadata', function () {
-    expect(RemovePartnerById200Response::openAPITypes())->toHaveKey('success')
-        ->and(RemovePartnerById200Response::openAPIFormats())->toHaveKey('success')
-        ->and(RemovePartnerById200Response::attributeMap())->toHaveKey('success')
-        ->and(RemovePartnerById200Response::setters())->toHaveKey('success')
-        ->and(RemovePartnerById200Response::getters())->toHaveKey('success')
-        ->and(RemovePartnerById200Response::isNullable('success'))->toBeFalse();
+    expect(PartnerByIdResponse::openAPITypes())->toHaveKey('success')
+        ->and(PartnerByIdResponse::openAPIFormats())->toHaveKey('success')
+        ->and(PartnerByIdResponse::attributeMap())->toHaveKey('success')
+        ->and(PartnerByIdResponse::setters())->toHaveKey('success')
+        ->and(PartnerByIdResponse::getters())->toHaveKey('success')
+        ->and(PartnerByIdResponse::isNullable('success'))->toBeFalse();
 });
 
 it('sets and gets success', function () {
-    $model = new RemovePartnerById200Response;
+    $model = new PartnerByIdResponse;
     $result = $model->setSuccess(true);
 
     expect($result)->toBe($model)
@@ -30,19 +30,19 @@ it('sets and gets success', function () {
 });
 
 it('throws when setting null success', function () {
-    (new RemovePartnerById200Response)->setSuccess(null);
+    (new PartnerByIdResponse)->setSuccess(null);
 })->throws(\InvalidArgumentException::class);
 
 it('listInvalidProperties returns empty array', function () {
-    expect((new RemovePartnerById200Response)->listInvalidProperties())->toBeArray()->toBeEmpty();
+    expect((new PartnerByIdResponse)->listInvalidProperties())->toBeArray()->toBeEmpty();
 });
 
 it('valid returns true', function () {
-    expect((new RemovePartnerById200Response)->valid())->toBeTrue();
+    expect((new PartnerByIdResponse)->valid())->toBeTrue();
 });
 
 it('supports ArrayAccess', function () {
-    $model = new RemovePartnerById200Response;
+    $model = new PartnerByIdResponse;
     $model->offsetSet('success', false);
 
     expect($model->offsetExists('success'))->toBeTrue()
@@ -54,7 +54,7 @@ it('supports ArrayAccess', function () {
 });
 
 it('jsonSerialize and __toString work', function () {
-    $model = new RemovePartnerById200Response;
+    $model = new PartnerByIdResponse;
     $model->setSuccess(true);
 
     expect($model->jsonSerialize())->toBeObject();
@@ -62,19 +62,19 @@ it('jsonSerialize and __toString work', function () {
 });
 
 it('toHeaderValue returns JSON string', function () {
-    expect(json_decode((new RemovePartnerById200Response)->toHeaderValue()))->not->toBeNull();
+    expect(json_decode((new PartnerByIdResponse)->toHeaderValue()))->not->toBeNull();
 });
 
 it('static setters returns array', function () {
-    expect(RemovePartnerById200Response::setters())->toBeArray();
+    expect(PartnerByIdResponse::setters())->toBeArray();
 });
 
 it('isNullableSetToNull returns false', function () {
-    expect((new RemovePartnerById200Response)->isNullableSetToNull('success'))->toBeFalse();
+    expect((new PartnerByIdResponse)->isNullableSetToNull('success'))->toBeFalse();
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\RemovePartnerById200Response;
+    $model = new \Omisai\Identigo\Model\PartnerByIdResponse;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

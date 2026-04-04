@@ -1,4 +1,4 @@
-# # RemovePartnerById200Response
+# PartnerByIdResponse
 
 ## Properties
 
