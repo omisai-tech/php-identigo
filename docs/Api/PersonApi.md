@@ -1,4 +1,4 @@
-# Omisai\Identigo\SzemlyekApi
+# Omisai\Identigo\PersonApi
 
 
 
@@ -6,11 +6,11 @@ All URIs are relative to https://api.identigo.hu, except if the operation define
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**addPerson()**](SzemlyekApi.md#addPerson) | **POST** /v1/partners/{partner-id}/persons | Ügyfélhez tartozó személy létrehozása. |
-| [**getPartnerPersonsById()**](SzemlyekApi.md#getPartnerPersonsById) | **GET** /v1/partners/{partner-id}/persons | Egy ügyfélhez tartozó személyek lekérdezése. |
-| [**getPartnerPersonsByIdByPerson()**](SzemlyekApi.md#getPartnerPersonsByIdByPerson) | **GET** /v1/partners/{partner-id}/persons/{person-id} | Egy ügyfélhez tartozó személy adatainak lekérdezése. |
-| [**removePersonById()**](SzemlyekApi.md#removePersonById) | **DELETE** /v1/partners/{partner-id}/persons/{person-id} | Ügyfélhez tartozó személy törlése. |
-| [**updatePartnerPersonsByIdByPerson()**](SzemlyekApi.md#updatePartnerPersonsByIdByPerson) | **PUT** /v1/partners/{partner-id}/persons/{person-id} | Egy ügyfélhez tartozó személy adatainak módosítása. |
+| [**addPerson()**](PersonApi.md#addPerson) | **POST** /v1/partners/{partner-id}/persons | Ügyfélhez tartozó személy létrehozása. |
+| [**getPartnerPersonsById()**](PersonApi.md#getPartnerPersonsById) | **GET** /v1/partners/{partner-id}/persons | Egy ügyfélhez tartozó személyek lekérdezése. |
+| [**getPartnerPersonsByIdByPerson()**](PersonApi.md#getPartnerPersonsByIdByPerson) | **GET** /v1/partners/{partner-id}/persons/{person-id} | Egy ügyfélhez tartozó személy adatainak lekérdezése. |
+| [**removePersonById()**](PersonApi.md#removePersonById) | **DELETE** /v1/partners/{partner-id}/persons/{person-id} | Ügyfélhez tartozó személy törlése. |
+| [**updatePartnerPersonsByIdByPerson()**](PersonApi.md#updatePartnerPersonsByIdByPerson) | **PUT** /v1/partners/{partner-id}/persons/{person-id} | Egy ügyfélhez tartozó személy adatainak módosítása. |
 
 
 ## `addPerson()`
@@ -34,7 +34,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\SzemlyekApi(
+$apiInstance = new Omisai\Identigo\Api\PersonApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -47,7 +47,7 @@ try {
     $result = $apiInstance->addPerson($partner_id, $person_insert);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling SzemlyekApi->addPerson: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PersonApi->addPerson: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -94,7 +94,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\SzemlyekApi(
+$apiInstance = new Omisai\Identigo\Api\PersonApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -107,7 +107,7 @@ try {
     $result = $apiInstance->getPartnerPersonsById($partner_id, $type);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling SzemlyekApi->getPartnerPersonsById: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PersonApi->getPartnerPersonsById: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -154,7 +154,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\SzemlyekApi(
+$apiInstance = new Omisai\Identigo\Api\PersonApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -167,7 +167,7 @@ try {
     $result = $apiInstance->getPartnerPersonsByIdByPerson($partner_id, $person_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling SzemlyekApi->getPartnerPersonsByIdByPerson: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PersonApi->getPartnerPersonsByIdByPerson: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -214,7 +214,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\SzemlyekApi(
+$apiInstance = new Omisai\Identigo\Api\PersonApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -227,7 +227,7 @@ try {
     $result = $apiInstance->removePersonById($partner_id, $person_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling SzemlyekApi->removePersonById: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PersonApi->removePersonById: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -276,7 +276,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\SzemlyekApi(
+$apiInstance = new Omisai\Identigo\Api\PersonApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -290,7 +290,7 @@ try {
     $result = $apiInstance->updatePartnerPersonsByIdByPerson($partner_id, $person_id, $person_update);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling SzemlyekApi->updatePartnerPersonsByIdByPerson: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PersonApi->updatePartnerPersonsByIdByPerson: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

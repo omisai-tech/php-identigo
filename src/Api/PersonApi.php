@@ -23,7 +23,7 @@ use Omisai\Identigo\ObjectSerializer;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 
-class SzemlyekApi
+class PersonApi
 {
     /**
      * @var ClientInterface
