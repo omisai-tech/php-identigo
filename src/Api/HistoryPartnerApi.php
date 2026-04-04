@@ -21,7 +21,7 @@ use Omisai\Identigo\ObjectSerializer;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 
-class GyfelekVltozstrtneteiApi
+class HistoryPartnerApi
 {
     /**
      * @var ClientInterface

@@ -1,4 +1,4 @@
-# Omisai\Identigo\GyfelekVltozstrtneteiApi
+# Omisai\Identigo\HistoryPartnerApi
 
 
 
@@ -6,9 +6,9 @@ All URIs are relative to https://api.identigo.hu, except if the operation define
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**getHistoryKit()**](GyfelekVltozstrtneteiApi.md#getHistoryKit) | **GET** /v1/partners/{partner-id}/history/kit | Ügyfél ENSZ, EU, kiemelt közszereplői listákhoz kapcsolódó változások lekérdezése. |
-| [**getHistoryPartnerData()**](GyfelekVltozstrtneteiApi.md#getHistoryPartnerData) | **GET** /v1/partners/{partner-id}/history/partner-data | Ügyfél adatokhoz kapcsolódó változások lekérdezése. |
-| [**getHistoryRiskRate()**](GyfelekVltozstrtneteiApi.md#getHistoryRiskRate) | **GET** /v1/partners/{partner-id}/history/risk-rate | Ügyfél kockázati besorolásához kapcsolódó változások lekérdezése. |
+| [**getHistoryKit()**](HistoryPartnerApi.md#getHistoryKit) | **GET** /v1/partners/{partner-id}/history/kit | Ügyfél ENSZ, EU, kiemelt közszereplői listákhoz kapcsolódó változások lekérdezése. |
+| [**getHistoryPartnerData()**](HistoryPartnerApi.md#getHistoryPartnerData) | **GET** /v1/partners/{partner-id}/history/partner-data | Ügyfél adatokhoz kapcsolódó változások lekérdezése. |
+| [**getHistoryRiskRate()**](HistoryPartnerApi.md#getHistoryRiskRate) | **GET** /v1/partners/{partner-id}/history/risk-rate | Ügyfél kockázati besorolásához kapcsolódó változások lekérdezése. |
 
 
 ## `getHistoryKit()`
@@ -32,7 +32,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\GyfelekVltozstrtneteiApi(
+$apiInstance = new Omisai\Identigo\Api\HistoryPartnerApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -46,7 +46,7 @@ try {
     $result = $apiInstance->getHistoryKit($partner_id, $date_from, $date_to);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling GyfelekVltozstrtneteiApi->getHistoryKit: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling HistoryPartnerApi->getHistoryKit: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -96,7 +96,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\GyfelekVltozstrtneteiApi(
+$apiInstance = new Omisai\Identigo\Api\HistoryPartnerApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -110,7 +110,7 @@ try {
     $result = $apiInstance->getHistoryPartnerData($partner_id, $date_from, $date_to);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling GyfelekVltozstrtneteiApi->getHistoryPartnerData: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling HistoryPartnerApi->getHistoryPartnerData: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -160,7 +160,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\GyfelekVltozstrtneteiApi(
+$apiInstance = new Omisai\Identigo\Api\HistoryPartnerApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -174,7 +174,7 @@ try {
     $result = $apiInstance->getHistoryRiskRate($partner_id, $date_from, $date_to);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling GyfelekVltozstrtneteiApi->getHistoryRiskRate: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling HistoryPartnerApi->getHistoryRiskRate: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
