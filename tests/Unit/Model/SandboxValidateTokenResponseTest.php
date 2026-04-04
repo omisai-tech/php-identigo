@@ -35,7 +35,7 @@ it('sets and gets initiator_app', function () {
 
 it('throws when setting null initiator_app', function () {
     (new SandboxValidateTokenResponse)->setInitiatorApp(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets initiator_app_user_name', function () {
     $model = new SandboxValidateTokenResponse;
@@ -46,7 +46,7 @@ it('sets and gets initiator_app_user_name', function () {
 
 it('throws when setting null initiator_app_user_name', function () {
     (new SandboxValidateTokenResponse)->setInitiatorAppUserName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets random_hash', function () {
     $model = new SandboxValidateTokenResponse;
@@ -57,7 +57,7 @@ it('sets and gets random_hash', function () {
 
 it('throws when setting null random_hash', function () {
     (new SandboxValidateTokenResponse)->setRandomHash(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties returns empty for valid model', function () {
     expect((new SandboxValidateTokenResponse)->listInvalidProperties())->toBeArray()->toBeEmpty();
@@ -100,7 +100,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\SandboxValidateTokenResponse;
+    $model = new SandboxValidateTokenResponse;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });
