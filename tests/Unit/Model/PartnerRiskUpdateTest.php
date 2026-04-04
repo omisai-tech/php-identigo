@@ -42,11 +42,11 @@ it('sets and gets partner_risk_rate', function () {
 
 it('throws when setting null partner_risk_rate', function () {
     (new PartnerRiskUpdate)->setPartnerRiskRate(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting invalid partner_risk_rate', function () {
     (new PartnerRiskUpdate)->setPartnerRiskRate('INVALID');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_risk_rate_reason', function () {
     $model = new PartnerRiskUpdate;
@@ -57,15 +57,15 @@ it('sets and gets partner_risk_rate_reason', function () {
 
 it('throws when setting null partner_risk_rate_reason', function () {
     (new PartnerRiskUpdate)->setPartnerRiskRateReason(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_risk_rate_reason exceeds 255 chars', function () {
     (new PartnerRiskUpdate)->setPartnerRiskRateReason(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_risk_rate_last_date', function () {
     $model = new PartnerRiskUpdate;
-    $dt = new \DateTime('2024-01-01');
+    $dt = new DateTime('2024-01-01');
     $model->setPartnerRiskRateLastDate($dt);
 
     expect($model->getPartnerRiskRateLastDate())->toBe($dt);
@@ -73,11 +73,11 @@ it('sets and gets partner_risk_rate_last_date', function () {
 
 it('throws when setting null partner_risk_rate_last_date', function () {
     (new PartnerRiskUpdate)->setPartnerRiskRateLastDate(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_risk_rate_next_date', function () {
     $model = new PartnerRiskUpdate;
-    $dt = new \DateTime('2025-01-01');
+    $dt = new DateTime('2025-01-01');
     $model->setPartnerRiskRateNextDate($dt);
 
     expect($model->getPartnerRiskRateNextDate())->toBe($dt);
@@ -85,7 +85,7 @@ it('sets and gets partner_risk_rate_next_date', function () {
 
 it('throws when setting null partner_risk_rate_next_date', function () {
     (new PartnerRiskUpdate)->setPartnerRiskRateNextDate(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties reports invalid enum and length', function () {
     $model = new PartnerRiskUpdate;
@@ -139,7 +139,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\PartnerRiskUpdate;
+    $model = new PartnerRiskUpdate;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

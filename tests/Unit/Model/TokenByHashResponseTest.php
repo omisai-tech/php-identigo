@@ -31,7 +31,7 @@ it('sets and gets token', function () {
 
 it('throws when setting null token', function () {
     (new TokenByHashResponse)->setToken(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties returns empty array for valid model', function () {
     expect((new TokenByHashResponse)->listInvalidProperties())->toBeArray()->toBeEmpty();
@@ -74,7 +74,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\TokenByHashResponse;
+    $model = new TokenByHashResponse;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

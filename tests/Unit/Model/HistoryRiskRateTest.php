@@ -29,7 +29,7 @@ it('has correct static metadata', function () {
 
 it('sets and gets date', function () {
     $model = new HistoryRiskRate;
-    $dt = new \DateTime('2024-01-01');
+    $dt = new DateTime('2024-01-01');
     $result = $model->setDate($dt);
 
     expect($result)->toBe($model)
@@ -38,7 +38,7 @@ it('sets and gets date', function () {
 
 it('throws when setting null date', function () {
     (new HistoryRiskRate)->setDate(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets new_risk_rate', function () {
     $model = new HistoryRiskRate;
@@ -49,7 +49,7 @@ it('sets and gets new_risk_rate', function () {
 
 it('throws when setting null new_risk_rate', function () {
     (new HistoryRiskRate)->setNewRiskRate(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets new_risk_rate_title', function () {
     $model = new HistoryRiskRate;
@@ -60,7 +60,7 @@ it('sets and gets new_risk_rate_title', function () {
 
 it('throws when setting null new_risk_rate_title', function () {
     (new HistoryRiskRate)->setNewRiskRateTitle(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets new_risk_rate_reason', function () {
     $model = new HistoryRiskRate;
@@ -71,11 +71,11 @@ it('sets and gets new_risk_rate_reason', function () {
 
 it('throws when setting null new_risk_rate_reason', function () {
     (new HistoryRiskRate)->setNewRiskRateReason(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets created_at', function () {
     $model = new HistoryRiskRate;
-    $dt = new \DateTime('2024-01-01T10:00:00');
+    $dt = new DateTime('2024-01-01T10:00:00');
     $model->setCreatedAt($dt);
 
     expect($model->getCreatedAt())->toBe($dt);
@@ -83,7 +83,7 @@ it('sets and gets created_at', function () {
 
 it('throws when setting null created_at', function () {
     (new HistoryRiskRate)->setCreatedAt(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties returns empty for valid model', function () {
     expect((new HistoryRiskRate)->listInvalidProperties())->toBeArray()->toBeEmpty();
@@ -126,7 +126,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\HistoryRiskRate;
+    $model = new HistoryRiskRate;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

@@ -12,7 +12,7 @@ use Omisai\Identigo\Model\ValidationError;
 use Omisai\Identigo\ObjectSerializer;
 
 beforeEach(function () {
-    ObjectSerializer::setDateTimeFormat(\DateTime::ATOM);
+    ObjectSerializer::setDateTimeFormat(DateTime::ATOM);
     Configuration::setDefaultConfiguration(new Configuration);
 });
 
@@ -30,14 +30,14 @@ it('returns scalar values unchanged', function () {
 });
 
 it('formats DateTime as ISO8601 by default', function () {
-    $dt = new \DateTime('2024-01-15T10:30:00+00:00');
+    $dt = new DateTime('2024-01-15T10:30:00+00:00');
     $result = ObjectSerializer::sanitizeForSerialization($dt);
 
     expect($result)->toContain('2024-01-15');
 });
 
 it('formats DateTime as date when format is date', function () {
-    $dt = new \DateTime('2024-01-15T10:30:00+00:00');
+    $dt = new DateTime('2024-01-15T10:30:00+00:00');
     $result = ObjectSerializer::sanitizeForSerialization($dt, null, 'date');
 
     expect($result)->toBe('2024-01-15');
@@ -108,7 +108,7 @@ it('leaves timestamp with 6 microsecond digits unchanged', function () {
 // toString
 
 it('converts DateTime to string', function () {
-    $dt = new \DateTime('2024-01-15T10:30:00+00:00');
+    $dt = new DateTime('2024-01-15T10:30:00+00:00');
     $result = ObjectSerializer::toString($dt);
 
     expect($result)->toContain('2024-01-15');
@@ -183,7 +183,7 @@ it('treats false bool as integer 0 when non-required', function () {
 });
 
 it('formats DateTime in query', function () {
-    $dt = new \DateTime('2024-01-15T10:30:00+00:00');
+    $dt = new DateTime('2024-01-15T10:30:00+00:00');
     $result = ObjectSerializer::toQueryValue($dt, 'date', '\DateTime', 'form', true, true);
 
     expect($result)->toHaveKey('date')
@@ -315,7 +315,7 @@ it('deserializes array type from non-string', function () {
 
 it('throws for invalid array data', function () {
     ObjectSerializer::deserialize('not json', 'string[]', []);
-})->throws(\InvalidArgumentException::class, "Invalid array 'string[]'");
+})->throws(InvalidArgumentException::class, "Invalid array 'string[]'");
 
 it('deserializes map type', function () {
     $data = (object) ['key1' => 'val1', 'key2' => 'val2'];
@@ -331,7 +331,7 @@ it('deserializes map type from string', function () {
 });
 
 it('deserializes map type without comma in inner (no subClass split)', function () {
-    $data = (object)['key' => 'val'];
+    $data = (object) ['key' => 'val'];
     $result = ObjectSerializer::deserialize($data, 'array<string>', []);
 
     expect($result)->toBeArray();
@@ -352,7 +352,7 @@ it('deserializes mixed class', function () {
 it('deserializes DateTime from valid string', function () {
     $result = ObjectSerializer::deserialize('2024-01-15T10:30:00+00:00', '\DateTime', []);
 
-    expect($result)->toBeInstanceOf(\DateTime::class)
+    expect($result)->toBeInstanceOf(DateTime::class)
         ->and($result->format('Y-m-d'))->toBe('2024-01-15');
 });
 
@@ -361,7 +361,7 @@ it('deserializes DateTime with high precision timestamp using sanitizeTimestamp'
     // but sanitizeTimestamp would fix
     $result = ObjectSerializer::deserialize('2024-01-15T10:30:00+00:00', '\DateTime', []);
 
-    expect($result)->toBeInstanceOf(\DateTime::class);
+    expect($result)->toBeInstanceOf(DateTime::class);
 });
 
 it('returns null for empty DateTime string', function () {
@@ -373,7 +373,7 @@ it('returns null for empty DateTime string', function () {
 it('deserializes SplFileObject without content-disposition header', function () {
     $result = ObjectSerializer::deserialize('file content here', '\SplFileObject', []);
 
-    expect($result)->toBeInstanceOf(\SplFileObject::class);
+    expect($result)->toBeInstanceOf(SplFileObject::class);
 
     // cleanup
     $path = $result->getRealPath();
@@ -387,7 +387,7 @@ it('deserializes SplFileObject with content-disposition header', function () {
     $headers = ['Content-Disposition' => 'inline; filename=test.txt'];
     $result = ObjectSerializer::deserialize('file content', '\SplFileObject', $headers);
 
-    expect($result)->toBeInstanceOf(\SplFileObject::class);
+    expect($result)->toBeInstanceOf(SplFileObject::class);
 
     $path = $result->getRealPath();
     $result = null;
@@ -472,7 +472,7 @@ it('builds query string with RFC1738 encoding', function () {
 
 it('throws for invalid encoding type', function () {
     ObjectSerializer::buildQuery(['foo' => 'bar'], 999);
-})->throws(\InvalidArgumentException::class, 'Invalid type');
+})->throws(InvalidArgumentException::class, 'Invalid type');
 
 it('builds query string with boolean int format', function () {
     $result = ObjectSerializer::buildQuery(['active' => true, 'deleted' => false]);
@@ -507,7 +507,7 @@ it('builds query string with null value (no equals sign)', function () {
 
 it('updates date time format', function () {
     ObjectSerializer::setDateTimeFormat('Y-m-d');
-    $dt = new \DateTime('2024-01-15T10:30:00+00:00');
+    $dt = new DateTime('2024-01-15T10:30:00+00:00');
     $result = ObjectSerializer::toString($dt);
 
     expect($result)->toBe('2024-01-15');
@@ -557,11 +557,11 @@ it('deserializes DateTime with too many fractional seconds via sanitizeTimestamp
     $timestamp = '2024-01-15T10:30:00.12345678901234567890+00:00';
     $result = ObjectSerializer::deserialize($timestamp, '\DateTime', []);
 
-    expect($result)->toBeInstanceOf(\DateTime::class);
+    expect($result)->toBeInstanceOf(DateTime::class);
 });
 
 it('deserializes Provider without nullable fields sets nullable to null', function () {
-    $data = (object)[
+    $data = (object) [
         'provider_id' => 'uuid-p1',
         'name' => 'Corp',
         'type' => 'org',

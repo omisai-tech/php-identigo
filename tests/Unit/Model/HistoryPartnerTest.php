@@ -37,7 +37,7 @@ it('sets and gets key', function () {
 
 it('throws when setting null key', function () {
     (new HistoryPartner)->setKey(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets old_value', function () {
     $model = new HistoryPartner;
@@ -48,7 +48,7 @@ it('sets and gets old_value', function () {
 
 it('throws when setting null old_value', function () {
     (new HistoryPartner)->setOldValue(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets new_value', function () {
     $model = new HistoryPartner;
@@ -59,7 +59,7 @@ it('sets and gets new_value', function () {
 
 it('throws when setting null new_value', function () {
     (new HistoryPartner)->setNewValue(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets date_type', function () {
     $model = new HistoryPartner;
@@ -70,7 +70,7 @@ it('sets and gets date_type', function () {
 
 it('throws when setting null date_type', function () {
     (new HistoryPartner)->setDateType(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets title', function () {
     $model = new HistoryPartner;
@@ -81,7 +81,7 @@ it('sets and gets title', function () {
 
 it('throws when setting null title', function () {
     (new HistoryPartner)->setTitle(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties returns empty for valid model', function () {
     expect((new HistoryPartner)->listInvalidProperties())->toBeArray()->toBeEmpty();
@@ -124,7 +124,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\HistoryPartner;
+    $model = new HistoryPartner;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

@@ -108,7 +108,7 @@ it('sets and gets user agent', function () {
 it('throws when setting non-string user agent', function () {
     $config = new Configuration;
     $config->setUserAgent(123);
-})->throws(\InvalidArgumentException::class, 'User-agent must be a string.');
+})->throws(InvalidArgumentException::class, 'User-agent must be a string.');
 
 it('sets and gets debug flag', function () {
     $config = new Configuration;
@@ -214,12 +214,12 @@ it('getHostString returns url with null variables defaults to empty array', func
 it('getHostString throws on negative hostIndex', function () {
     $hostSettings = [['url' => 'https://api.example.com', 'description' => 'test']];
     Configuration::getHostString($hostSettings, -1);
-})->throws(\InvalidArgumentException::class, 'Invalid index');
+})->throws(InvalidArgumentException::class, 'Invalid index');
 
 it('getHostString throws on out-of-bounds hostIndex', function () {
     $hostSettings = [['url' => 'https://api.example.com', 'description' => 'test']];
     Configuration::getHostString($hostSettings, 5);
-})->throws(\InvalidArgumentException::class, 'Invalid index');
+})->throws(InvalidArgumentException::class, 'Invalid index');
 
 it('getHostString substitutes user-provided variable', function () {
     $hostSettings = [[
@@ -259,7 +259,7 @@ it('getHostString throws when variable value not in enum', function () {
     ]];
 
     Configuration::getHostString($hostSettings, 0, ['env' => 'invalid']);
-})->throws(\InvalidArgumentException::class, 'invalid value');
+})->throws(InvalidArgumentException::class, 'invalid value');
 
 it('getHostFromSettings delegates to getHostString', function () {
     $result = (new Configuration)->getHostFromSettings(0);

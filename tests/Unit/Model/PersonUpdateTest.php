@@ -32,11 +32,11 @@ it('sets and gets person_name', function () {
 
 it('throws when setting null person_name', function () {
     (new PersonUpdate)->setPersonName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_name exceeds 255 chars', function () {
     (new PersonUpdate)->setPersonName(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_id_type', function () {
     $model = new PersonUpdate;
@@ -47,11 +47,11 @@ it('sets and gets person_id_type', function () {
 
 it('throws when setting null person_id_type', function () {
     (new PersonUpdate)->setPersonIdType(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting invalid person_id_type', function () {
     (new PersonUpdate)->setPersonIdType('INVALID');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_id_number', function () {
     $model = new PersonUpdate;
@@ -62,11 +62,11 @@ it('sets and gets person_id_number', function () {
 
 it('throws when setting null person_id_number', function () {
     (new PersonUpdate)->setPersonIdNumber(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_id_number exceeds 255 chars', function () {
     (new PersonUpdate)->setPersonIdNumber(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_id_expiration', function () {
     $model = new PersonUpdate;
@@ -77,11 +77,11 @@ it('sets and gets person_id_expiration', function () {
 
 it('throws when setting null person_id_expiration', function () {
     (new PersonUpdate)->setPersonIdExpiration(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_birth_date', function () {
     $model = new PersonUpdate;
-    $dt = new \DateTime('1990-03-20');
+    $dt = new DateTime('1990-03-20');
     $model->setPersonBirthDate($dt);
 
     expect($model->getPersonBirthDate())->toBe($dt);
@@ -89,7 +89,7 @@ it('sets and gets person_birth_date', function () {
 
 it('throws when setting null person_birth_date', function () {
     (new PersonUpdate)->setPersonBirthDate(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_nationality', function () {
     $model = new PersonUpdate;
@@ -100,11 +100,11 @@ it('sets and gets person_nationality', function () {
 
 it('throws when person_nationality is too long', function () {
     (new PersonUpdate)->setPersonNationality('POL');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_nationality is too short', function () {
     (new PersonUpdate)->setPersonNationality('P');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_pep_by', function () {
     $model = new PersonUpdate;
@@ -115,7 +115,7 @@ it('sets and gets person_pep_by', function () {
 
 it('throws when setting invalid person_pep_by', function () {
     (new PersonUpdate)->setPersonPepBy('INVALID');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_pep_type', function () {
     $model = new PersonUpdate;
@@ -126,7 +126,7 @@ it('sets and gets person_pep_type', function () {
 
 it('throws when setting invalid person_pep_type', function () {
     (new PersonUpdate)->setPersonPepType('Z');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_ownership_extent', function () {
     $model = new PersonUpdate;
@@ -137,7 +137,7 @@ it('sets and gets person_ownership_extent', function () {
 
 it('throws when setting null person_ownership_extent', function () {
     (new PersonUpdate)->setPersonOwnershipExtent(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_owner_company', function () {
     $model = new PersonUpdate;
@@ -148,7 +148,7 @@ it('sets and gets person_owner_company', function () {
 
 it('throws when setting null person_owner_company', function () {
     (new PersonUpdate)->setPersonOwnerCompany(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties reports violations', function () {
     $model = new PersonUpdate;
@@ -235,91 +235,91 @@ it('listInvalidProperties covers nationality shorter than 2 chars', function () 
 
 it('throws when person_birth_name is null', function () {
     (new PersonUpdate)->setPersonBirthName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_birth_name exceeds 255 chars', function () {
     (new PersonUpdate)->setPersonBirthName(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_birth_place is null', function () {
     (new PersonUpdate)->setPersonBirthPlace(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_birth_place exceeds 255 chars', function () {
     (new PersonUpdate)->setPersonBirthPlace(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_mother_name is null', function () {
     (new PersonUpdate)->setPersonMotherName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_mother_name exceeds 255 chars', function () {
     (new PersonUpdate)->setPersonMotherName(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_nationality is null', function () {
     (new PersonUpdate)->setPersonNationality(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_nationality2 is null', function () {
     (new PersonUpdate)->setPersonNationality2(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_nationality2 exceeds 2 chars', function () {
     (new PersonUpdate)->setPersonNationality2('HUN');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_nationality2 is less than 2 chars', function () {
     (new PersonUpdate)->setPersonNationality2('H');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_country is null', function () {
     (new PersonUpdate)->setPersonCountry(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_country exceeds 2 chars', function () {
     (new PersonUpdate)->setPersonCountry('HUN');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_country is less than 2 chars', function () {
     (new PersonUpdate)->setPersonCountry('H');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_address is null', function () {
     (new PersonUpdate)->setPersonAddress(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_address exceeds 255 chars', function () {
     (new PersonUpdate)->setPersonAddress(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_ownership_extent exceeds 255 chars', function () {
     (new PersonUpdate)->setPersonOwnershipExtent(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_ownership_type is null', function () {
     (new PersonUpdate)->setPersonOwnershipType(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_ownership_type exceeds 255 chars', function () {
     (new PersonUpdate)->setPersonOwnershipType(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_pep is null', function () {
     (new PersonUpdate)->setPersonPep(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_pep_by is null', function () {
     (new PersonUpdate)->setPersonPepBy(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_pep_disable_check is null', function () {
     (new PersonUpdate)->setPersonPepDisableCheck(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_pep_type is null', function () {
     (new PersonUpdate)->setPersonPepType(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_birth_name', function () {
     $model = new PersonUpdate;

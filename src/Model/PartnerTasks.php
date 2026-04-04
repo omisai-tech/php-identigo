@@ -3,7 +3,6 @@
 namespace Omisai\Identigo\Model;
 
 use ArrayAccess;
-use Omisai\Identigo\Model\PartnerTask;
 use Omisai\Identigo\ObjectSerializer;
 
 class PartnerTasks implements \JsonSerializable, ArrayAccess, ModelInterface

@@ -7,6 +7,7 @@ use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
 use GuzzleHttp\Psr7\Response;
 use Omisai\Identigo\Api\AuthenticationApi;
@@ -14,6 +15,7 @@ use Omisai\Identigo\ApiException;
 use Omisai\Identigo\Configuration;
 use Omisai\Identigo\HeaderSelector;
 use Omisai\Identigo\Model\GetTokenByHashRequest;
+use Psr\Http\Message\RequestInterface;
 
 function makeAuthClient(array $queue = []): Client
 {
@@ -67,18 +69,18 @@ it('sets and gets host index', function () {
 it('getTokenByHashRequest throws when request is null', function () {
     $api = new AuthenticationApi;
     $api->getTokenByHashRequest(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('getTokenByHashRequest throws when request is empty array', function () {
     $api = new AuthenticationApi;
     $api->getTokenByHashRequest([]);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('getTokenByHashRequest returns a valid PSR-7 request', function () {
     $api = new AuthenticationApi;
     $request = $api->getTokenByHashRequest(makeTokenRequest());
 
-    expect($request)->toBeInstanceOf(\Psr\Http\Message\RequestInterface::class)
+    expect($request)->toBeInstanceOf(RequestInterface::class)
         ->and($request->getMethod())->toBe('POST')
         ->and((string) $request->getUri())->toContain('/v1/request-token/');
 });
@@ -153,7 +155,7 @@ it('getTokenByHashWithHttpInfo rethrows ApiException with 422 and JSON error', f
 
     $api = new AuthenticationApi($client);
     $api->getTokenByHashWithHttpInfo(makeTokenRequest());
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('getTokenByHashAsync returns a promise', function () {
     $body = json_encode(['token' => 'async-token']);
@@ -162,7 +164,7 @@ it('getTokenByHashAsync returns a promise', function () {
     $api = new AuthenticationApi($client);
     $promise = $api->getTokenByHashAsync(makeTokenRequest());
 
-    expect($promise)->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+    expect($promise)->toBeInstanceOf(PromiseInterface::class);
 });
 
 it('getTokenByHashAsyncWithHttpInfo returns a promise', function () {
@@ -172,7 +174,7 @@ it('getTokenByHashAsyncWithHttpInfo returns a promise', function () {
     $api = new AuthenticationApi($client);
     $promise = $api->getTokenByHashAsyncWithHttpInfo(makeTokenRequest());
 
-    expect($promise)->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+    expect($promise)->toBeInstanceOf(PromiseInterface::class);
 });
 
 it('sandboxGetTokenByHashRequest returns a valid PSR-7 request', function () {
@@ -185,7 +187,7 @@ it('sandboxGetTokenByHashRequest returns a valid PSR-7 request', function () {
 
 it('sandboxGetTokenByHashRequest throws when request is null', function () {
     (new AuthenticationApi)->sandboxGetTokenByHashRequest(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sandboxGetTokenByHash returns 200 response', function () {
     $body = json_encode(['token' => 'sandbox-token']);
@@ -244,7 +246,7 @@ it('sandboxGetTokenByHashAsync returns a promise', function () {
     $client = makeAuthClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new AuthenticationApi($client))->sandboxGetTokenByHashAsync(makeTokenRequest()))
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 it('sandboxGetTokenByHashAsyncWithHttpInfo returns a promise', function () {
@@ -252,7 +254,7 @@ it('sandboxGetTokenByHashAsyncWithHttpInfo returns a promise', function () {
     $client = makeAuthClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new AuthenticationApi($client))->sandboxGetTokenByHashAsyncWithHttpInfo(makeTokenRequest()))
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 it('sandboxValidateTokenRequest returns a valid PSR-7 request', function () {
@@ -265,7 +267,7 @@ it('sandboxValidateTokenRequest returns a valid PSR-7 request', function () {
 
 it('sandboxValidateTokenRequest throws when request is null', function () {
     (new AuthenticationApi)->sandboxValidateTokenRequest(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sandboxValidateToken returns 200 response', function () {
     $body = json_encode(['initiator_app' => 'test', 'initiator_app_user_name' => 'user', 'random_hash' => str_repeat('x', 128)]);
@@ -320,7 +322,7 @@ it('sandboxValidateTokenAsync returns a promise', function () {
     $client = makeAuthClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new AuthenticationApi($client))->sandboxValidateTokenAsync('test-connection-request'))
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 it('sandboxValidateTokenAsyncWithHttpInfo returns a promise', function () {
@@ -328,7 +330,7 @@ it('sandboxValidateTokenAsyncWithHttpInfo returns a promise', function () {
     $client = makeAuthClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new AuthenticationApi($client))->sandboxValidateTokenAsyncWithHttpInfo('test-connection-request'))
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 it('createHttpClientOption includes SSL cert when configured', function () {
@@ -369,7 +371,7 @@ it('createHttpClientOption throws RuntimeException when debug file cannot be ope
 
     $api = new AuthenticationApi($client, $config);
     $api->getTokenByHash(makeTokenRequest());
-})->throws(\RuntimeException::class);
+})->throws(RuntimeException::class);
 
 it('uses user agent from config in request headers', function () {
     $config = new Configuration;
@@ -437,7 +439,7 @@ it('getTokenByHashAsyncWithHttpInfo rejection handler throws ApiException on wai
 
     $promise = (new AuthenticationApi($client))->getTokenByHashAsyncWithHttpInfo(makeTokenRequest());
 
-    expect(fn() => $promise->wait())->toThrow(ApiException::class);
+    expect(fn () => $promise->wait())->toThrow(ApiException::class);
 });
 
 it('sandboxGetTokenByHashAsyncWithHttpInfo rejection handler throws ApiException on wait', function () {
@@ -445,7 +447,7 @@ it('sandboxGetTokenByHashAsyncWithHttpInfo rejection handler throws ApiException
 
     $promise = (new AuthenticationApi($client))->sandboxGetTokenByHashAsyncWithHttpInfo(makeTokenRequest());
 
-    expect(fn() => $promise->wait())->toThrow(ApiException::class);
+    expect(fn () => $promise->wait())->toThrow(ApiException::class);
 });
 
 it('sandboxValidateTokenAsyncWithHttpInfo rejection handler throws ApiException on wait', function () {
@@ -453,5 +455,5 @@ it('sandboxValidateTokenAsyncWithHttpInfo rejection handler throws ApiException 
 
     $promise = (new AuthenticationApi($client))->sandboxValidateTokenAsyncWithHttpInfo('test-connection-request');
 
-    expect(fn() => $promise->wait())->toThrow(ApiException::class);
+    expect(fn () => $promise->wait())->toThrow(ApiException::class);
 });

@@ -34,17 +34,17 @@ it('sets and gets valid hash', function () {
 it('throws when hash is null', function () {
     $model = new GetTokenByHashRequest;
     $model->setHash(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when hash is too long', function () {
     $model = new GetTokenByHashRequest;
     $model->setHash(str_repeat('x', 129));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when hash is too short', function () {
     $model = new GetTokenByHashRequest;
     $model->setHash(str_repeat('x', 127));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties reports null hash', function () {
     $model = new GetTokenByHashRequest;
@@ -143,7 +143,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\GetTokenByHashRequest;
+    $model = new GetTokenByHashRequest;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

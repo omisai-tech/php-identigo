@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Omisai\Identigo\Model\Checksum;
-use Omisai\Identigo\ObjectSerializer;
 
 it('can be constructed empty', function () {
     $model = new Checksum;
@@ -71,7 +70,7 @@ it('sets and gets partner_id', function () {
 it('throws when setting null partner_id', function () {
     $model = new Checksum;
     $model->setPartnerId(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets checksum', function () {
     $model = new Checksum;
@@ -84,12 +83,12 @@ it('sets and gets checksum', function () {
 it('throws when checksum exceeds max length', function () {
     $model = new Checksum;
     $model->setChecksum(str_repeat('a', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting null checksum', function () {
     $model = new Checksum;
     $model->setChecksum(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('property is not nullable', function () {
     expect(Checksum::isNullable('partner_id'))->toBeFalse()
@@ -206,7 +205,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\Checksum;
+    $model = new Checksum;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

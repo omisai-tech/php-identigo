@@ -35,7 +35,7 @@ it('sets and gets person_id', function () {
 
 it('throws when setting null person_id', function () {
     (new Person)->setPersonId(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_id', function () {
     $model = new Person;
@@ -46,7 +46,7 @@ it('sets and gets partner_id', function () {
 
 it('throws when setting null partner_id', function () {
     (new Person)->setPartnerId(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_type', function () {
     $model = new Person;
@@ -57,11 +57,11 @@ it('sets and gets person_type', function () {
 
 it('throws when setting null person_type', function () {
     (new Person)->setPersonType(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting invalid person_type', function () {
     (new Person)->setPersonType('INVALID');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_name', function () {
     $model = new Person;
@@ -72,11 +72,11 @@ it('sets and gets person_name', function () {
 
 it('throws when setting null person_name', function () {
     (new Person)->setPersonName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_name exceeds 255 chars', function () {
     (new Person)->setPersonName(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_id_type', function () {
     $model = new Person;
@@ -87,11 +87,11 @@ it('sets and gets person_id_type', function () {
 
 it('throws when setting null person_id_type', function () {
     (new Person)->setPersonIdType(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting invalid person_id_type', function () {
     (new Person)->setPersonIdType('INVALID');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_id_number', function () {
     $model = new Person;
@@ -102,11 +102,11 @@ it('sets and gets person_id_number', function () {
 
 it('throws when setting null person_id_number', function () {
     (new Person)->setPersonIdNumber(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_id_number exceeds 255 chars', function () {
     (new Person)->setPersonIdNumber(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_id_expiration', function () {
     $model = new Person;
@@ -117,7 +117,7 @@ it('sets and gets person_id_expiration', function () {
 
 it('throws when setting null person_id_expiration', function () {
     (new Person)->setPersonIdExpiration(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_birth_name', function () {
     $model = new Person;
@@ -128,11 +128,11 @@ it('sets and gets person_birth_name', function () {
 
 it('throws when setting null person_birth_name', function () {
     (new Person)->setPersonBirthName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_birth_name exceeds 255 chars', function () {
     (new Person)->setPersonBirthName(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_birth_place', function () {
     $model = new Person;
@@ -143,11 +143,11 @@ it('sets and gets person_birth_place', function () {
 
 it('throws when person_birth_place exceeds 255 chars', function () {
     (new Person)->setPersonBirthPlace(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_birth_date', function () {
     $model = new Person;
-    $dt = new \DateTime('1985-06-15');
+    $dt = new DateTime('1985-06-15');
     $model->setPersonBirthDate($dt);
 
     expect($model->getPersonBirthDate())->toBe($dt);
@@ -155,7 +155,7 @@ it('sets and gets person_birth_date', function () {
 
 it('throws when setting null person_birth_date', function () {
     (new Person)->setPersonBirthDate(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_mother_name', function () {
     $model = new Person;
@@ -166,7 +166,7 @@ it('sets and gets person_mother_name', function () {
 
 it('throws when person_mother_name exceeds 255 chars', function () {
     (new Person)->setPersonMotherName(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_nationality with exactly 2 chars', function () {
     $model = new Person;
@@ -177,15 +177,15 @@ it('sets and gets person_nationality with exactly 2 chars', function () {
 
 it('throws when setting null person_nationality', function () {
     (new Person)->setPersonNationality(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_nationality exceeds 2 chars', function () {
     (new Person)->setPersonNationality('HUN');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_nationality less than 2 chars', function () {
     (new Person)->setPersonNationality('H');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_nationality2', function () {
     $model = new Person;
@@ -196,7 +196,7 @@ it('sets and gets person_nationality2', function () {
 
 it('throws when person_nationality2 is invalid length', function () {
     (new Person)->setPersonNationality2('DEU');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_country', function () {
     $model = new Person;
@@ -207,7 +207,7 @@ it('sets and gets person_country', function () {
 
 it('throws when person_country is invalid length', function () {
     (new Person)->setPersonCountry('AUT');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_address', function () {
     $model = new Person;
@@ -218,7 +218,7 @@ it('sets and gets person_address', function () {
 
 it('throws when person_address exceeds 255 chars', function () {
     (new Person)->setPersonAddress(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_pep', function () {
     $model = new Person;
@@ -229,7 +229,7 @@ it('sets and gets person_pep', function () {
 
 it('throws when setting null person_pep', function () {
     (new Person)->setPersonPep(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_pep_by', function () {
     $model = new Person;
@@ -240,11 +240,11 @@ it('sets and gets person_pep_by', function () {
 
 it('throws when setting null person_pep_by', function () {
     (new Person)->setPersonPepBy(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting invalid person_pep_by', function () {
     (new Person)->setPersonPepBy('INVALID');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_pep_disable_check', function () {
     $model = new Person;
@@ -255,7 +255,7 @@ it('sets and gets person_pep_disable_check', function () {
 
 it('throws when setting null person_pep_disable_check', function () {
     (new Person)->setPersonPepDisableCheck(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_pep_type', function () {
     $model = new Person;
@@ -266,11 +266,11 @@ it('sets and gets person_pep_type', function () {
 
 it('throws when setting null person_pep_type', function () {
     (new Person)->setPersonPepType(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting invalid person_pep_type', function () {
     (new Person)->setPersonPepType('Z');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_owner_company', function () {
     $model = new Person;
@@ -281,7 +281,7 @@ it('sets and gets person_owner_company', function () {
 
 it('throws when setting null person_owner_company', function () {
     (new Person)->setPersonOwnerCompany(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_created_at', function () {
     $model = new Person;
@@ -292,11 +292,11 @@ it('sets and gets person_created_at', function () {
 
 it('throws when setting null person_created_at', function () {
     (new Person)->setPersonCreatedAt(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_updated_at', function () {
     $model = new Person;
-    $dt = new \DateTime('2024-01-15');
+    $dt = new DateTime('2024-01-15');
     $model->setPersonUpdatedAt($dt);
 
     expect($model->getPersonUpdatedAt())->toBe($dt);
@@ -304,7 +304,7 @@ it('sets and gets person_updated_at', function () {
 
 it('throws when setting null person_updated_at', function () {
     (new Person)->setPersonUpdatedAt(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties reports enum and length violations', function () {
     $model = new Person;
@@ -395,39 +395,39 @@ it('listInvalidProperties covers nationality < 2 chars', function () {
 
 it('throws when setting null person_birth_place', function () {
     (new Person)->setPersonBirthPlace(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting null person_mother_name', function () {
     (new Person)->setPersonMotherName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting null person_nationality2', function () {
     (new Person)->setPersonNationality2(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_nationality2 is less than 2 chars', function () {
     (new Person)->setPersonNationality2('H');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_nationality2 exceeds 2 chars', function () {
     (new Person)->setPersonNationality2('HUN');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting null person_country', function () {
     (new Person)->setPersonCountry(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_country is less than 2 chars', function () {
     (new Person)->setPersonCountry('H');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_country exceeds 2 chars', function () {
     (new Person)->setPersonCountry('HUN');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting null person_address', function () {
     (new Person)->setPersonAddress(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_ownership_extent', function () {
     $model = new Person;
@@ -437,11 +437,11 @@ it('sets and gets person_ownership_extent', function () {
 
 it('throws when setting null person_ownership_extent', function () {
     (new Person)->setPersonOwnershipExtent(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_ownership_extent exceeds 255 chars', function () {
     (new Person)->setPersonOwnershipExtent(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets person_ownership_type', function () {
     $model = new Person;
@@ -451,8 +451,8 @@ it('sets and gets person_ownership_type', function () {
 
 it('throws when setting null person_ownership_type', function () {
     (new Person)->setPersonOwnershipType(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when person_ownership_type exceeds 255 chars', function () {
     (new Person)->setPersonOwnershipType(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);

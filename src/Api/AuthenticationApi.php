@@ -14,9 +14,9 @@ use GuzzleHttp\Utils;
 use Omisai\Identigo\ApiException;
 use Omisai\Identigo\Configuration;
 use Omisai\Identigo\HeaderSelector;
-use Omisai\Identigo\Model\TokenByHashResponse;
 use Omisai\Identigo\Model\GetTokenByHashRequest;
 use Omisai\Identigo\Model\SandboxValidateTokenResponse;
+use Omisai\Identigo\Model\TokenByHashResponse;
 use Omisai\Identigo\Model\ValidationError;
 use Omisai\Identigo\ObjectSerializer;
 use Psr\Http\Message\RequestInterface;
@@ -654,7 +654,7 @@ class AuthenticationApi
      * @param  string  $connection_request  connectionRequest tartalma amit a böngészőbe küldünk a felhasználónak (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['sandboxValidateToken'] to see the possible values for this operation
      *
-    * @return SandboxValidateTokenResponse|ValidationError[]
+     * @return SandboxValidateTokenResponse|ValidationError[]
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */
@@ -673,7 +673,7 @@ class AuthenticationApi
      * @param  string  $connection_request  connectionRequest tartalma amit a böngészőbe küldünk a felhasználónak (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['sandboxValidateToken'] to see the possible values for this operation
      *
-    * @return array of \OpenAPI\Client\Model\SandboxValidateTokenResponse|\OpenAPI\Client\Model\ValidationError[], HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\SandboxValidateTokenResponse|\OpenAPI\Client\Model\ValidationError[], HTTP status code, HTTP response headers (array of strings)
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */

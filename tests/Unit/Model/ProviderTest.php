@@ -40,7 +40,7 @@ it('sets and gets provider_id', function () {
 
 it('throws when setting null provider_id', function () {
     (new Provider)->setProviderId(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets name', function () {
     $model = new Provider;
@@ -51,7 +51,7 @@ it('sets and gets name', function () {
 
 it('throws when setting null name', function () {
     (new Provider)->setName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets type', function () {
     $model = new Provider;
@@ -62,7 +62,7 @@ it('sets and gets type', function () {
 
 it('throws when setting null type', function () {
     (new Provider)->setType(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets email', function () {
     $model = new Provider;
@@ -73,7 +73,7 @@ it('sets and gets email', function () {
 
 it('throws when setting null email', function () {
     (new Provider)->setEmail(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets representatives', function () {
     $model = new Provider;
@@ -84,7 +84,7 @@ it('sets and gets representatives', function () {
 
 it('throws when setting null representatives', function () {
     (new Provider)->setRepresentatives(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets country', function () {
     $model = new Provider;
@@ -95,7 +95,7 @@ it('sets and gets country', function () {
 
 it('throws when setting null country', function () {
     (new Provider)->setCountry(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets postal_code', function () {
     $model = new Provider;
@@ -106,7 +106,7 @@ it('sets and gets postal_code', function () {
 
 it('throws when setting null postal_code', function () {
     (new Provider)->setPostalCode(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets city', function () {
     $model = new Provider;
@@ -117,7 +117,7 @@ it('sets and gets city', function () {
 
 it('throws when setting null city', function () {
     (new Provider)->setCity(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets address', function () {
     $model = new Provider;
@@ -128,7 +128,7 @@ it('sets and gets address', function () {
 
 it('throws when setting null address', function () {
     (new Provider)->setAddress(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets address_type with valid enum', function () {
     $model = new Provider;
@@ -139,11 +139,11 @@ it('sets and gets address_type with valid enum', function () {
 
 it('throws when setting null address_type', function () {
     (new Provider)->setAddressType(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting invalid address_type', function () {
     (new Provider)->setAddressType('invalid_type');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets address_house_number', function () {
     $model = new Provider;
@@ -154,7 +154,7 @@ it('sets and gets address_house_number', function () {
 
 it('throws when setting null address_house_number', function () {
     (new Provider)->setAddressHouseNumber(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets address_floor', function () {
     $model = new Provider;
@@ -180,15 +180,15 @@ it('sets and gets vat_number with exactly 8 chars', function () {
 
 it('throws when setting null vat_number', function () {
     (new Provider)->setVatNumber(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when vat_number exceeds 8 chars', function () {
     (new Provider)->setVatNumber('123456789');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when vat_number less than 8 chars', function () {
     (new Provider)->setVatNumber('1234567');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets company_reg_number', function () {
     $model = new Provider;
@@ -199,11 +199,11 @@ it('sets and gets company_reg_number', function () {
 
 it('throws when setting null company_reg_number', function () {
     (new Provider)->setCompanyRegNumber(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when company_reg_number exceeds 12 chars', function () {
     (new Provider)->setCompanyRegNumber(str_repeat('x', 13));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets contract_type', function () {
     $model = new Provider;
@@ -214,7 +214,7 @@ it('sets and gets contract_type', function () {
 
 it('throws when contract_type exceeds 255 chars', function () {
     (new Provider)->setContractType(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets contract_subject', function () {
     $model = new Provider;
@@ -225,7 +225,7 @@ it('sets and gets contract_subject', function () {
 
 it('throws when contract_subject exceeds 255 chars', function () {
     (new Provider)->setContractSubject(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets contract_length', function () {
     $model = new Provider;
@@ -236,7 +236,7 @@ it('sets and gets contract_length', function () {
 
 it('throws when contract_length exceeds 255 chars', function () {
     (new Provider)->setContractLength(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets contract_circumstance', function () {
     $model = new Provider;
@@ -247,7 +247,7 @@ it('sets and gets contract_circumstance', function () {
 
 it('throws when contract_circumstance exceeds 255 chars', function () {
     (new Provider)->setContractCircumstance(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets contract_information', function () {
     $model = new Provider;
@@ -258,7 +258,7 @@ it('sets and gets contract_information', function () {
 
 it('throws when contract_information exceeds 255 chars', function () {
     (new Provider)->setContractInformation(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets color with valid CSS color', function () {
     $model = new Provider;
@@ -269,7 +269,7 @@ it('sets and gets color with valid CSS color', function () {
 
 it('throws when setting invalid color', function () {
     (new Provider)->setColor('not-a-color');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets provider_created_at', function () {
     $model = new Provider;
@@ -280,11 +280,11 @@ it('sets and gets provider_created_at', function () {
 
 it('throws when setting null provider_created_at', function () {
     (new Provider)->setProviderCreatedAt(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets provider_updated_at', function () {
     $model = new Provider;
-    $dt = new \DateTime('2024-06-01');
+    $dt = new DateTime('2024-06-01');
     $model->setProviderUpdatedAt($dt);
 
     expect($model->getProviderUpdatedAt())->toBe($dt);
@@ -292,7 +292,7 @@ it('sets and gets provider_updated_at', function () {
 
 it('throws when setting null provider_updated_at', function () {
     (new Provider)->setProviderUpdatedAt(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties reports invalid address_type', function () {
     $model = new Provider;
@@ -430,7 +430,7 @@ it('setContractInformation null then value covers nullable paths', function () {
 
 it('throws when setting null color', function () {
     (new Provider)->setColor(null);
-})->throws(\InvalidArgumentException::class, 'non-nullable color cannot be null');
+})->throws(InvalidArgumentException::class, 'non-nullable color cannot be null');
 
 it('offsetSet with null offset appends to container', function () {
     $model = new Provider;

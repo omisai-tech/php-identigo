@@ -33,12 +33,12 @@ it('sets and gets key', function () {
 it('throws when key exceeds max length', function () {
     $model = new ValidationError;
     $model->setKey(str_repeat('a', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting null key', function () {
     $model = new ValidationError;
     $model->setKey(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets description', function () {
     $model = new ValidationError;
@@ -51,12 +51,12 @@ it('sets and gets description', function () {
 it('throws when description exceeds max length', function () {
     $model = new ValidationError;
     $model->setDescription(str_repeat('a', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting null description', function () {
     $model = new ValidationError;
     $model->setDescription(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties reports key too long', function () {
     $model = new ValidationError;
@@ -122,7 +122,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\ValidationError;
+    $model = new ValidationError;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

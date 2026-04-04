@@ -36,7 +36,7 @@ it('sets and gets partner_id', function () {
 
 it('throws when setting null partner_id', function () {
     (new PartnerTasks)->setPartnerId(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_name', function () {
     $model = new PartnerTasks;
@@ -47,11 +47,11 @@ it('sets and gets partner_name', function () {
 
 it('throws when setting null partner_name', function () {
     (new PartnerTasks)->setPartnerName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_name exceeds 255 chars', function () {
     (new PartnerTasks)->setPartnerName(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets tasks as array of PartnerTask', function () {
     $task = new PartnerTask;
@@ -65,7 +65,7 @@ it('sets and gets tasks as array of PartnerTask', function () {
 
 it('throws when setting null tasks', function () {
     (new PartnerTasks)->setTasks(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties reports name too long', function () {
     $model = new PartnerTasks;
@@ -118,7 +118,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\PartnerTasks;
+    $model = new PartnerTasks;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

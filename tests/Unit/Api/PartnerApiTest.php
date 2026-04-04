@@ -7,6 +7,7 @@ use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
 use GuzzleHttp\Psr7\Response;
 use Omisai\Identigo\Api\PartnerApi;
@@ -142,7 +143,7 @@ it('getPartnerChecksumAsync returns a promise', function () {
     $client = makePartnerClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new PartnerApi($client))->getPartnerChecksumAsync())
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 it('getPartnerChecksumAsyncWithHttpInfo returns a promise', function () {
@@ -150,7 +151,7 @@ it('getPartnerChecksumAsyncWithHttpInfo returns a promise', function () {
     $client = makePartnerClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new PartnerApi($client))->getPartnerChecksumAsyncWithHttpInfo())
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 // --- getPartners ---
@@ -207,7 +208,7 @@ it('getPartnersAsync returns a promise', function () {
     $client = makePartnerClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new PartnerApi($client))->getPartnersAsync())
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 it('getPartnersAsyncWithHttpInfo returns a promise', function () {
@@ -215,14 +216,14 @@ it('getPartnersAsyncWithHttpInfo returns a promise', function () {
     $client = makePartnerClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new PartnerApi($client))->getPartnersAsyncWithHttpInfo())
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 // --- getPartnersById ---
 
 it('getPartnersByIdRequest throws when partner_id is null', function () {
     (new PartnerApi)->getPartnersByIdRequest(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('getPartnersByIdRequest returns a valid PSR-7 request', function () {
     $request = (new PartnerApi)->getPartnersByIdRequest('abc-123');
@@ -275,7 +276,7 @@ it('getPartnersByIdAsync returns a promise', function () {
     $client = makePartnerClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new PartnerApi($client))->getPartnersByIdAsync('abc-123'))
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 it('getPartnersByIdAsyncWithHttpInfo returns a promise', function () {
@@ -283,14 +284,14 @@ it('getPartnersByIdAsyncWithHttpInfo returns a promise', function () {
     $client = makePartnerClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new PartnerApi($client))->getPartnersByIdAsyncWithHttpInfo('abc-123'))
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 // --- insertPartner ---
 
 it('insertPartnerRequest throws when partner_insert is null', function () {
     (new PartnerApi)->insertPartnerRequest(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('insertPartnerRequest returns a valid PSR-7 request', function () {
     $request = (new PartnerApi)->insertPartnerRequest(makePartnerInsert());
@@ -352,7 +353,7 @@ it('insertPartnerAsync returns a promise', function () {
     $client = makePartnerClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new PartnerApi($client))->insertPartnerAsync(makePartnerInsert()))
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 it('insertPartnerAsyncWithHttpInfo returns a promise', function () {
@@ -360,18 +361,18 @@ it('insertPartnerAsyncWithHttpInfo returns a promise', function () {
     $client = makePartnerClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new PartnerApi($client))->insertPartnerAsyncWithHttpInfo(makePartnerInsert()))
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 // --- modifyPartner ---
 
 it('modifyPartnerRequest throws when partner_id is null', function () {
     (new PartnerApi)->modifyPartnerRequest(null, makePartnerUpdate());
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('modifyPartnerRequest throws when partner_update is null', function () {
     (new PartnerApi)->modifyPartnerRequest('abc-123', null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('modifyPartnerRequest returns a valid PSR-7 request', function () {
     $request = (new PartnerApi)->modifyPartnerRequest('abc-123', makePartnerUpdate());
@@ -433,7 +434,7 @@ it('modifyPartnerAsync returns a promise', function () {
     $client = makePartnerClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new PartnerApi($client))->modifyPartnerAsync('abc-123', makePartnerUpdate()))
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 it('modifyPartnerAsyncWithHttpInfo returns a promise', function () {
@@ -441,14 +442,14 @@ it('modifyPartnerAsyncWithHttpInfo returns a promise', function () {
     $client = makePartnerClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new PartnerApi($client))->modifyPartnerAsyncWithHttpInfo('abc-123', makePartnerUpdate()))
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 // --- removePartnerById ---
 
 it('removePartnerByIdRequest throws when partner_id is null', function () {
     (new PartnerApi)->removePartnerByIdRequest(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('removePartnerByIdRequest returns a valid PSR-7 request', function () {
     $request = (new PartnerApi)->removePartnerByIdRequest('abc-123');
@@ -501,7 +502,7 @@ it('removePartnerByIdAsync returns a promise', function () {
     $client = makePartnerClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new PartnerApi($client))->removePartnerByIdAsync('abc-123'))
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 it('removePartnerByIdAsyncWithHttpInfo returns a promise', function () {
@@ -509,7 +510,7 @@ it('removePartnerByIdAsyncWithHttpInfo returns a promise', function () {
     $client = makePartnerClient([new Response(200, ['Content-Type' => 'application/json'], $body)]);
 
     expect((new PartnerApi($client))->removePartnerByIdAsyncWithHttpInfo('abc-123'))
-        ->toBeInstanceOf(\GuzzleHttp\Promise\PromiseInterface::class);
+        ->toBeInstanceOf(PromiseInterface::class);
 });
 
 // --- Coverage for non-2xx throw path (without http_errors middleware) ---
@@ -593,35 +594,35 @@ it('removePartnerByIdWithHttpInfo handles 201 fallthrough', function () {
 it('getPartnerChecksumAsyncWithHttpInfo rejection throws ApiException', function () {
     $client = makePartnerClient([new Response(500, [], 'Error')]);
     $promise = (new PartnerApi($client))->getPartnerChecksumAsyncWithHttpInfo();
-    expect(fn() => $promise->wait())->toThrow(ApiException::class);
+    expect(fn () => $promise->wait())->toThrow(ApiException::class);
 });
 
 it('getPartnersAsyncWithHttpInfo rejection throws ApiException', function () {
     $client = makePartnerClient([new Response(500, [], 'Error')]);
     $promise = (new PartnerApi($client))->getPartnersAsyncWithHttpInfo();
-    expect(fn() => $promise->wait())->toThrow(ApiException::class);
+    expect(fn () => $promise->wait())->toThrow(ApiException::class);
 });
 
 it('getPartnersByIdAsyncWithHttpInfo rejection throws ApiException', function () {
     $client = makePartnerClient([new Response(500, [], 'Error')]);
     $promise = (new PartnerApi($client))->getPartnersByIdAsyncWithHttpInfo('abc-123');
-    expect(fn() => $promise->wait())->toThrow(ApiException::class);
+    expect(fn () => $promise->wait())->toThrow(ApiException::class);
 });
 
 it('insertPartnerAsyncWithHttpInfo rejection throws ApiException', function () {
     $client = makePartnerClient([new Response(500, [], 'Error')]);
     $promise = (new PartnerApi($client))->insertPartnerAsyncWithHttpInfo(makePartnerInsert());
-    expect(fn() => $promise->wait())->toThrow(ApiException::class);
+    expect(fn () => $promise->wait())->toThrow(ApiException::class);
 });
 
 it('modifyPartnerAsyncWithHttpInfo rejection throws ApiException', function () {
     $client = makePartnerClient([new Response(500, [], 'Error')]);
     $promise = (new PartnerApi($client))->modifyPartnerAsyncWithHttpInfo('abc-123', makePartnerUpdate());
-    expect(fn() => $promise->wait())->toThrow(ApiException::class);
+    expect(fn () => $promise->wait())->toThrow(ApiException::class);
 });
 
 it('removePartnerByIdAsyncWithHttpInfo rejection throws ApiException', function () {
     $client = makePartnerClient([new Response(500, [], 'Error')]);
     $promise = (new PartnerApi($client))->removePartnerByIdAsyncWithHttpInfo('abc-123');
-    expect(fn() => $promise->wait())->toThrow(ApiException::class);
+    expect(fn () => $promise->wait())->toThrow(ApiException::class);
 });

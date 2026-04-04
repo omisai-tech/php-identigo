@@ -41,7 +41,7 @@ it('getSourceAllowableValues returns all values', function () {
 
 it('sets and gets created_at', function () {
     $model = new HistoryKit;
-    $dt = new \DateTime('2024-01-01');
+    $dt = new DateTime('2024-01-01');
     $result = $model->setCreatedAt($dt);
 
     expect($result)->toBe($model)
@@ -50,7 +50,7 @@ it('sets and gets created_at', function () {
 
 it('throws when setting null created_at', function () {
     (new HistoryKit)->setCreatedAt(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets match', function () {
     $model = new HistoryKit;
@@ -61,7 +61,7 @@ it('sets and gets match', function () {
 
 it('throws when setting null match', function () {
     (new HistoryKit)->setMatch(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets is_whitelisted', function () {
     $model = new HistoryKit;
@@ -72,7 +72,7 @@ it('sets and gets is_whitelisted', function () {
 
 it('throws when setting null is_whitelisted', function () {
     (new HistoryKit)->setIsWhitelisted(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets source with valid enum', function () {
     $model = new HistoryKit;
@@ -83,11 +83,11 @@ it('sets and gets source with valid enum', function () {
 
 it('throws when setting null source', function () {
     (new HistoryKit)->setSource(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting invalid source', function () {
     (new HistoryKit)->setSource('INVALID');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties reports invalid source', function () {
     $model = new HistoryKit;
@@ -140,7 +140,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\HistoryKit;
+    $model = new HistoryKit;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

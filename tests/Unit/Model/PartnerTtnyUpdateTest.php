@@ -39,15 +39,15 @@ it('sets and gets ttny_check_result', function () {
 
 it('throws when setting null ttny_check_result', function () {
     (new PartnerTtnyUpdate)->setTtnyCheckResult(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting invalid ttny_check_result', function () {
     (new PartnerTtnyUpdate)->setTtnyCheckResult('INVALID');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets ttny_check_date', function () {
     $model = new PartnerTtnyUpdate;
-    $dt = new \DateTime('2024-06-01');
+    $dt = new DateTime('2024-06-01');
     $model->setTtnyCheckDate($dt);
 
     expect($model->getTtnyCheckDate())->toBe($dt);
@@ -55,7 +55,7 @@ it('sets and gets ttny_check_date', function () {
 
 it('throws when setting null ttny_check_date', function () {
     (new PartnerTtnyUpdate)->setTtnyCheckDate(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets ttny_check_note', function () {
     $model = new PartnerTtnyUpdate;
@@ -66,7 +66,7 @@ it('sets and gets ttny_check_note', function () {
 
 it('throws when setting null ttny_check_note', function () {
     (new PartnerTtnyUpdate)->setTtnyCheckNote(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties reports invalid enum', function () {
     $model = new PartnerTtnyUpdate;
@@ -119,7 +119,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\PartnerTtnyUpdate;
+    $model = new PartnerTtnyUpdate;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

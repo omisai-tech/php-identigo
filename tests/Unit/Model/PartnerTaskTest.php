@@ -37,11 +37,11 @@ it('sets and gets key', function () {
 
 it('throws when setting null key', function () {
     (new PartnerTask)->setKey(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when key exceeds 255 chars', function () {
     (new PartnerTask)->setKey(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets description', function () {
     $model = new PartnerTask;
@@ -52,7 +52,7 @@ it('sets and gets description', function () {
 
 it('throws when setting null description', function () {
     (new PartnerTask)->setDescription(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets tooltip', function () {
     $model = new PartnerTask;
@@ -63,7 +63,7 @@ it('sets and gets tooltip', function () {
 
 it('throws when setting null tooltip', function () {
     (new PartnerTask)->setTooltip(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets url', function () {
     $model = new PartnerTask;
@@ -74,7 +74,7 @@ it('sets and gets url', function () {
 
 it('throws when setting null url', function () {
     (new PartnerTask)->setUrl(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets icon_name', function () {
     $model = new PartnerTask;
@@ -85,11 +85,11 @@ it('sets and gets icon_name', function () {
 
 it('throws when setting null icon_name', function () {
     (new PartnerTask)->setIconName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when icon_name exceeds 255 chars', function () {
     (new PartnerTask)->setIconName(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties reports key too long', function () {
     $model = new PartnerTask;
@@ -149,7 +149,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\PartnerTask;
+    $model = new PartnerTask;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

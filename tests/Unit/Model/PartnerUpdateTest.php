@@ -33,15 +33,15 @@ it('sets and gets partner_status', function () {
 
 it('throws when setting null partner_status', function () {
     (new PartnerUpdate)->setPartnerStatus(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting invalid partner_status', function () {
     (new PartnerUpdate)->setPartnerStatus('UNKNOWN');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets contract_start_date', function () {
     $model = new PartnerUpdate;
-    $dt = new \DateTime('2024-01-01');
+    $dt = new DateTime('2024-01-01');
     $model->setContractStartDate($dt);
 
     expect($model->getContractStartDate())->toBe($dt);
@@ -49,11 +49,11 @@ it('sets and gets contract_start_date', function () {
 
 it('throws when setting null contract_start_date', function () {
     (new PartnerUpdate)->setContractStartDate(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets contract_end_date', function () {
     $model = new PartnerUpdate;
-    $dt = new \DateTime('2025-12-31');
+    $dt = new DateTime('2025-12-31');
     $model->setContractEndDate($dt);
 
     expect($model->getContractEndDate())->toBe($dt);
@@ -61,7 +61,7 @@ it('sets and gets contract_end_date', function () {
 
 it('throws when setting null contract_end_date', function () {
     (new PartnerUpdate)->setContractEndDate(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_name', function () {
     $model = new PartnerUpdate;
@@ -72,11 +72,11 @@ it('sets and gets partner_name', function () {
 
 it('throws when setting null partner_name', function () {
     (new PartnerUpdate)->setPartnerName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_name exceeds 255 chars', function () {
     (new PartnerUpdate)->setPartnerName(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_tax_id', function () {
     $model = new PartnerUpdate;
@@ -87,7 +87,7 @@ it('sets and gets partner_tax_id', function () {
 
 it('throws when partner_tax_id exceeds 13 chars', function () {
     (new PartnerUpdate)->setPartnerTaxId(str_repeat('9', 14));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_id_type', function () {
     $model = new PartnerUpdate;
@@ -98,7 +98,7 @@ it('sets and gets partner_id_type', function () {
 
 it('throws when setting invalid partner_id_type', function () {
     (new PartnerUpdate)->setPartnerIdType('WRONG');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_id_number within 255 chars', function () {
     $model = new PartnerUpdate;
@@ -109,7 +109,7 @@ it('sets and gets partner_id_number within 255 chars', function () {
 
 it('throws when partner_id_number exceeds 255 chars', function () {
     (new PartnerUpdate)->setPartnerIdNumber(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_nationality', function () {
     $model = new PartnerUpdate;
@@ -120,11 +120,11 @@ it('sets and gets partner_nationality', function () {
 
 it('throws when partner_nationality is too long', function () {
     (new PartnerUpdate)->setPartnerNationality('FRA');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_nationality is too short', function () {
     (new PartnerUpdate)->setPartnerNationality('F');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_nationality2', function () {
     $model = new PartnerUpdate;
@@ -149,7 +149,7 @@ it('sets and gets partner_pep_by', function () {
 
 it('throws when setting invalid partner_pep_by', function () {
     (new PartnerUpdate)->setPartnerPepBy('INVALID');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_pep_type', function () {
     $model = new PartnerUpdate;
@@ -160,7 +160,7 @@ it('sets and gets partner_pep_type', function () {
 
 it('throws when setting invalid partner_pep_type', function () {
     (new PartnerUpdate)->setPartnerPepType('Z');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets providers array', function () {
     $model = new PartnerUpdate;
@@ -171,7 +171,7 @@ it('sets and gets providers array', function () {
 
 it('throws when setting null providers', function () {
     (new PartnerUpdate)->setProviders(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets company_groups array', function () {
     $model = new PartnerUpdate;
@@ -182,7 +182,7 @@ it('sets and gets company_groups array', function () {
 
 it('throws when setting null company_groups', function () {
     (new PartnerUpdate)->setCompanyGroups(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties reports violations', function () {
     $model = new PartnerUpdate;
@@ -269,7 +269,7 @@ it('listInvalidProperties covers nationality shorter than 2 chars', function () 
 
 it('throws when partner_tax_id is null', function () {
     (new PartnerUpdate)->setPartnerTaxId(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets foreign_owner', function () {
     $model = new PartnerUpdate;
@@ -279,15 +279,15 @@ it('sets and gets foreign_owner', function () {
 
 it('throws when foreign_owner is null', function () {
     (new PartnerUpdate)->setForeignOwner(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_id_type is null', function () {
     (new PartnerUpdate)->setPartnerIdType(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_id_number is null', function () {
     (new PartnerUpdate)->setPartnerIdNumber(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_id_expiration', function () {
     $model = new PartnerUpdate;
@@ -297,7 +297,7 @@ it('sets and gets partner_id_expiration', function () {
 
 it('throws when partner_id_expiration is null', function () {
     (new PartnerUpdate)->setPartnerIdExpiration(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_birth_name', function () {
     $model = new PartnerUpdate;
@@ -307,11 +307,11 @@ it('sets and gets partner_birth_name', function () {
 
 it('throws when partner_birth_name is null', function () {
     (new PartnerUpdate)->setPartnerBirthName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_birth_name exceeds 255 chars', function () {
     (new PartnerUpdate)->setPartnerBirthName(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_birth_place', function () {
     $model = new PartnerUpdate;
@@ -321,22 +321,22 @@ it('sets and gets partner_birth_place', function () {
 
 it('throws when partner_birth_place is null', function () {
     (new PartnerUpdate)->setPartnerBirthPlace(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_birth_place exceeds 255 chars', function () {
     (new PartnerUpdate)->setPartnerBirthPlace(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_birth_date', function () {
     $model = new PartnerUpdate;
-    $dt = new \DateTime('1985-05-15');
+    $dt = new DateTime('1985-05-15');
     $model->setPartnerBirthDate($dt);
     expect($model->getPartnerBirthDate())->toBe($dt);
 });
 
 it('throws when partner_birth_date is null', function () {
     (new PartnerUpdate)->setPartnerBirthDate(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_mother_name', function () {
     $model = new PartnerUpdate;
@@ -346,39 +346,39 @@ it('sets and gets partner_mother_name', function () {
 
 it('throws when partner_mother_name is null', function () {
     (new PartnerUpdate)->setPartnerMotherName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_mother_name exceeds 255 chars', function () {
     (new PartnerUpdate)->setPartnerMotherName(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_nationality is null', function () {
     (new PartnerUpdate)->setPartnerNationality(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_nationality2 is null', function () {
     (new PartnerUpdate)->setPartnerNationality2(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_nationality2 exceeds 2 chars', function () {
     (new PartnerUpdate)->setPartnerNationality2('HUN');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_nationality2 is less than 2 chars', function () {
     (new PartnerUpdate)->setPartnerNationality2('H');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_country is null', function () {
     (new PartnerUpdate)->setPartnerCountry(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_country exceeds 2 chars', function () {
     (new PartnerUpdate)->setPartnerCountry('HUN');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_country is less than 2 chars', function () {
     (new PartnerUpdate)->setPartnerCountry('H');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_address', function () {
     $model = new PartnerUpdate;
@@ -388,27 +388,27 @@ it('sets and gets partner_address', function () {
 
 it('throws when partner_address is null', function () {
     (new PartnerUpdate)->setPartnerAddress(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_address exceeds 255 chars', function () {
     (new PartnerUpdate)->setPartnerAddress(str_repeat('x', 256));
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_pep is null', function () {
     (new PartnerUpdate)->setPartnerPep(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_pep_by is null', function () {
     (new PartnerUpdate)->setPartnerPepBy(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_pep_disable_check is null', function () {
     (new PartnerUpdate)->setPartnerPepDisableCheck(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when partner_pep_type is null', function () {
     (new PartnerUpdate)->setPartnerPepType(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_note', function () {
     $model = new PartnerUpdate;
@@ -418,7 +418,7 @@ it('sets and gets partner_note', function () {
 
 it('throws when partner_note is null', function () {
     (new PartnerUpdate)->setPartnerNote(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets partner_pep_disable_check', function () {
     $model = new PartnerUpdate;

@@ -35,7 +35,7 @@ it('sets and gets company_group_id', function () {
 
 it('throws when setting null company_group_id', function () {
     (new CompanyGroup)->setCompanyGroupId(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets name', function () {
     $model = new CompanyGroup;
@@ -46,7 +46,7 @@ it('sets and gets name', function () {
 
 it('throws when setting null name', function () {
     (new CompanyGroup)->setName(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets valid hex color', function () {
     $model = new CompanyGroup;
@@ -65,11 +65,11 @@ it('sets and gets valid 3-char hex color', function () {
 
 it('throws when setting null color', function () {
     (new CompanyGroup)->setColor(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('throws when setting invalid color format', function () {
     (new CompanyGroup)->setColor('red');
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets company_group_created_at', function () {
     $model = new CompanyGroup;
@@ -80,11 +80,11 @@ it('sets and gets company_group_created_at', function () {
 
 it('throws when setting null company_group_created_at', function () {
     (new CompanyGroup)->setCompanyGroupCreatedAt(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('sets and gets company_group_updated_at', function () {
     $model = new CompanyGroup;
-    $dt = new \DateTime('2024-06-01');
+    $dt = new DateTime('2024-06-01');
     $model->setCompanyGroupUpdatedAt($dt);
 
     expect($model->getCompanyGroupUpdatedAt())->toBe($dt);
@@ -92,7 +92,7 @@ it('sets and gets company_group_updated_at', function () {
 
 it('throws when setting null company_group_updated_at', function () {
     (new CompanyGroup)->setCompanyGroupUpdatedAt(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties reports invalid color', function () {
     $model = new CompanyGroup;
@@ -148,7 +148,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\CompanyGroup;
+    $model = new CompanyGroup;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

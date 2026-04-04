@@ -3,9 +3,6 @@
 namespace Omisai\Identigo\Model;
 
 use ArrayAccess;
-use Omisai\Identigo\Model\CompanyGroup;
-use Omisai\Identigo\Model\Person;
-use Omisai\Identigo\Model\Provider;
 use Omisai\Identigo\ObjectSerializer;
 
 /**
