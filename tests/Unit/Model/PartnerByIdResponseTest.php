@@ -31,7 +31,7 @@ it('sets and gets success', function () {
 
 it('throws when setting null success', function () {
     (new PartnerByIdResponse)->setSuccess(null);
-})->throws(\InvalidArgumentException::class);
+})->throws(InvalidArgumentException::class);
 
 it('listInvalidProperties returns empty array', function () {
     expect((new PartnerByIdResponse)->listInvalidProperties())->toBeArray()->toBeEmpty();
@@ -74,7 +74,7 @@ it('isNullableSetToNull returns false', function () {
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\PartnerByIdResponse;
+    $model = new PartnerByIdResponse;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });
