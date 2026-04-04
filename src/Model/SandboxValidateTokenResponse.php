@@ -5,7 +5,7 @@ namespace Omisai\Identigo\Model;
 use ArrayAccess;
 use Omisai\Identigo\ObjectSerializer;
 
-class SandboxValidateToken200Response implements \JsonSerializable, ArrayAccess, ModelInterface
+class SandboxValidateTokenResponse implements \JsonSerializable, ArrayAccess, ModelInterface
 {
     public const DISCRIMINATOR = null;
 

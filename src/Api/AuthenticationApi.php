@@ -16,7 +16,7 @@ use Omisai\Identigo\Configuration;
 use Omisai\Identigo\HeaderSelector;
 use Omisai\Identigo\Model\TokenByHashResponse;
 use Omisai\Identigo\Model\GetTokenByHashRequest;
-use Omisai\Identigo\Model\SandboxValidateToken200Response;
+use Omisai\Identigo\Model\SandboxValidateTokenResponse;
 use Omisai\Identigo\Model\ValidationError;
 use Omisai\Identigo\ObjectSerializer;
 use Psr\Http\Message\RequestInterface;
@@ -654,7 +654,7 @@ class AuthenticationApi
      * @param  string  $connection_request  connectionRequest tartalma amit a böngészőbe küldünk a felhasználónak (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['sandboxValidateToken'] to see the possible values for this operation
      *
-     * @return SandboxValidateToken200Response|ValidationError[]
+    * @return SandboxValidateTokenResponse|ValidationError[]
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */
@@ -673,7 +673,7 @@ class AuthenticationApi
      * @param  string  $connection_request  connectionRequest tartalma amit a böngészőbe küldünk a felhasználónak (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['sandboxValidateToken'] to see the possible values for this operation
      *
-     * @return array of \OpenAPI\Client\Model\SandboxValidateToken200Response|\OpenAPI\Client\Model\ValidationError[], HTTP status code, HTTP response headers (array of strings)
+    * @return array of \OpenAPI\Client\Model\SandboxValidateTokenResponse|\OpenAPI\Client\Model\ValidationError[], HTTP status code, HTTP response headers (array of strings)
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */
@@ -706,7 +706,7 @@ class AuthenticationApi
             switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Omisai\Identigo\Model\SandboxValidateToken200Response',
+                        '\Omisai\Identigo\Model\SandboxValidateTokenResponse',
                         $request,
                         $response,
                     );
@@ -732,7 +732,7 @@ class AuthenticationApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Omisai\Identigo\Model\SandboxValidateToken200Response',
+                '\Omisai\Identigo\Model\SandboxValidateTokenResponse',
                 $request,
                 $response,
             );
@@ -741,7 +741,7 @@ class AuthenticationApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Omisai\Identigo\Model\SandboxValidateToken200Response',
+                        '\Omisai\Identigo\Model\SandboxValidateTokenResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -794,7 +794,7 @@ class AuthenticationApi
      */
     public function sandboxValidateTokenAsyncWithHttpInfo($connection_request, string $contentType = self::contentTypes['sandboxValidateToken'][0])
     {
-        $returnType = '\Omisai\Identigo\Model\SandboxValidateToken200Response';
+        $returnType = '\Omisai\Identigo\Model\SandboxValidateTokenResponse';
         $request = $this->sandboxValidateTokenRequest($connection_request, $contentType);
 
         return $this->client

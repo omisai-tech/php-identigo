@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Omisai\Identigo\Model\SandboxValidateToken200Response;
+use Omisai\Identigo\Model\SandboxValidateTokenResponse;
 
 it('can be constructed empty', function () {
-    $model = new SandboxValidateToken200Response;
+    $model = new SandboxValidateTokenResponse;
 
     expect($model->getInitiatorApp())->toBeNull()
         ->and($model->getInitiatorAppUserName())->toBeNull()
@@ -13,20 +13,20 @@ it('can be constructed empty', function () {
 });
 
 it('returns correct model name', function () {
-    expect((new SandboxValidateToken200Response)->getModelName())->toBe('sandboxValidateToken_200_response');
+    expect((new SandboxValidateTokenResponse)->getModelName())->toBe('sandboxValidateToken_200_response');
 });
 
 it('has correct static metadata', function () {
-    expect(SandboxValidateToken200Response::openAPITypes())->toHaveKey('initiator_app')
-        ->and(SandboxValidateToken200Response::openAPIFormats())->toHaveKey('random_hash')
-        ->and(SandboxValidateToken200Response::attributeMap())->toHaveKey('random_hash')
-        ->and(SandboxValidateToken200Response::setters())->toHaveKey('random_hash')
-        ->and(SandboxValidateToken200Response::getters())->toHaveKey('random_hash')
-        ->and(SandboxValidateToken200Response::isNullable('random_hash'))->toBeFalse();
+    expect(SandboxValidateTokenResponse::openAPITypes())->toHaveKey('initiator_app')
+        ->and(SandboxValidateTokenResponse::openAPIFormats())->toHaveKey('random_hash')
+        ->and(SandboxValidateTokenResponse::attributeMap())->toHaveKey('random_hash')
+        ->and(SandboxValidateTokenResponse::setters())->toHaveKey('random_hash')
+        ->and(SandboxValidateTokenResponse::getters())->toHaveKey('random_hash')
+        ->and(SandboxValidateTokenResponse::isNullable('random_hash'))->toBeFalse();
 });
 
 it('sets and gets initiator_app', function () {
-    $model = new SandboxValidateToken200Response;
+    $model = new SandboxValidateTokenResponse;
     $result = $model->setInitiatorApp('my-app');
 
     expect($result)->toBe($model)
@@ -34,41 +34,41 @@ it('sets and gets initiator_app', function () {
 });
 
 it('throws when setting null initiator_app', function () {
-    (new SandboxValidateToken200Response)->setInitiatorApp(null);
+    (new SandboxValidateTokenResponse)->setInitiatorApp(null);
 })->throws(\InvalidArgumentException::class);
 
 it('sets and gets initiator_app_user_name', function () {
-    $model = new SandboxValidateToken200Response;
+    $model = new SandboxValidateTokenResponse;
     $model->setInitiatorAppUserName('john.doe');
 
     expect($model->getInitiatorAppUserName())->toBe('john.doe');
 });
 
 it('throws when setting null initiator_app_user_name', function () {
-    (new SandboxValidateToken200Response)->setInitiatorAppUserName(null);
+    (new SandboxValidateTokenResponse)->setInitiatorAppUserName(null);
 })->throws(\InvalidArgumentException::class);
 
 it('sets and gets random_hash', function () {
-    $model = new SandboxValidateToken200Response;
+    $model = new SandboxValidateTokenResponse;
     $model->setRandomHash(str_repeat('a', 128));
 
     expect($model->getRandomHash())->toBe(str_repeat('a', 128));
 });
 
 it('throws when setting null random_hash', function () {
-    (new SandboxValidateToken200Response)->setRandomHash(null);
+    (new SandboxValidateTokenResponse)->setRandomHash(null);
 })->throws(\InvalidArgumentException::class);
 
 it('listInvalidProperties returns empty for valid model', function () {
-    expect((new SandboxValidateToken200Response)->listInvalidProperties())->toBeArray()->toBeEmpty();
+    expect((new SandboxValidateTokenResponse)->listInvalidProperties())->toBeArray()->toBeEmpty();
 });
 
 it('valid returns true', function () {
-    expect((new SandboxValidateToken200Response)->valid())->toBeTrue();
+    expect((new SandboxValidateTokenResponse)->valid())->toBeTrue();
 });
 
 it('supports ArrayAccess', function () {
-    $model = new SandboxValidateToken200Response;
+    $model = new SandboxValidateTokenResponse;
     $model->offsetSet('initiator_app', 'test');
 
     expect($model->offsetExists('initiator_app'))->toBeTrue()
@@ -80,7 +80,7 @@ it('supports ArrayAccess', function () {
 });
 
 it('jsonSerialize and __toString work', function () {
-    $model = new SandboxValidateToken200Response;
+    $model = new SandboxValidateTokenResponse;
     $model->setInitiatorApp('app');
 
     expect($model->jsonSerialize())->toBeObject();
@@ -88,19 +88,19 @@ it('jsonSerialize and __toString work', function () {
 });
 
 it('toHeaderValue returns JSON string', function () {
-    expect(json_decode((new SandboxValidateToken200Response)->toHeaderValue()))->not->toBeNull();
+    expect(json_decode((new SandboxValidateTokenResponse)->toHeaderValue()))->not->toBeNull();
 });
 
 it('static setters returns array', function () {
-    expect(SandboxValidateToken200Response::setters())->toBeArray();
+    expect(SandboxValidateTokenResponse::setters())->toBeArray();
 });
 
 it('isNullableSetToNull returns false', function () {
-    expect((new SandboxValidateToken200Response)->isNullableSetToNull('valid'))->toBeFalse();
+    expect((new SandboxValidateTokenResponse)->isNullableSetToNull('valid'))->toBeFalse();
 });
 
 it('offsetSet with null offset appends to container', function () {
-    $model = new \Omisai\Identigo\Model\SandboxValidateToken200Response;
+    $model = new \Omisai\Identigo\Model\SandboxValidateTokenResponse;
     $model->offsetSet(null, 'extra');
     expect($model)->toBeObject();
 });

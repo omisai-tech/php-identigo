@@ -1,4 +1,4 @@
-# # SandboxValidateToken200Response
+# SandboxValidateTokenResponse
 
 ## Properties
 

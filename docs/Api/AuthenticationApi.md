@@ -126,7 +126,7 @@ No authorization required
 ## `sandboxValidateToken()`
 
 ```php
-sandboxValidateToken($connection_request): \Omisai\Identigo\Model\SandboxValidateToken200Response
+sandboxValidateToken($connection_request): \Omisai\Identigo\Model\SandboxValidateTokenResponse
 ```
 
 SANDBOX - connectionRequestHash validálás
@@ -164,7 +164,7 @@ try {
 
 ### Return type
 
-[**\Omisai\Identigo\Model\SandboxValidateToken200Response**](../Model/SandboxValidateToken200Response.md)
+[**\Omisai\Identigo\Model\SandboxValidateTokenResponse**](../Model/SandboxValidateTokenResponse.md)
 
 ### Authorization
 
