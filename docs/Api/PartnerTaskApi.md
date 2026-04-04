@@ -1,4 +1,4 @@
-# Omisai\Identigo\TeendkApi
+# Omisai\Identigo\PartnerTaskApi
 
 
 
@@ -6,10 +6,10 @@ All URIs are relative to https://api.identigo.hu, except if the operation define
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**getPartnerTasks()**](TeendkApi.md#getPartnerTasks) | **GET** /v1/tasks | Összes teendő lekérdezése |
-| [**getPartnerTasksById()**](TeendkApi.md#getPartnerTasksById) | **GET** /v1/tasks/{partner-id} | Ügyfélhez kapcsolódó teendők lekérdezése. |
-| [**updateParnerRisk()**](TeendkApi.md#updateParnerRisk) | **PUT** /v1/partners/{partner-id}/risk-rate | Kockázati besorolás felülvizsgálata. |
-| [**updateParnerTtny()**](TeendkApi.md#updateParnerTtny) | **PUT** /v1/partners/{partner-id}/ttny | TTNY ellenőrzés felülvizsgálata |
+| [**getPartnerTasks()**](PartnerTaskApi.md#getPartnerTasks) | **GET** /v1/tasks | Összes teendő lekérdezése |
+| [**getPartnerTasksById()**](PartnerTaskApi.md#getPartnerTasksById) | **GET** /v1/tasks/{partner-id} | Ügyfélhez kapcsolódó teendők lekérdezése. |
+| [**updateParnerRisk()**](PartnerTaskApi.md#updateParnerRisk) | **PUT** /v1/partners/{partner-id}/risk-rate | Kockázati besorolás felülvizsgálata. |
+| [**updateParnerTtny()**](PartnerTaskApi.md#updateParnerTtny) | **PUT** /v1/partners/{partner-id}/ttny | TTNY ellenőrzés felülvizsgálata |
 
 
 ## `getPartnerTasks()`
@@ -31,7 +31,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\TeendkApi(
+$apiInstance = new Omisai\Identigo\Api\PartnerTaskApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -44,7 +44,7 @@ try {
     $result = $apiInstance->getPartnerTasks($type, $page);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling TeendkApi->getPartnerTasks: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnerTaskApi->getPartnerTasks: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -91,7 +91,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\TeendkApi(
+$apiInstance = new Omisai\Identigo\Api\PartnerTaskApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -103,7 +103,7 @@ try {
     $result = $apiInstance->getPartnerTasksById($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling TeendkApi->getPartnerTasksById: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnerTaskApi->getPartnerTasksById: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -151,7 +151,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\TeendkApi(
+$apiInstance = new Omisai\Identigo\Api\PartnerTaskApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -164,7 +164,7 @@ try {
     $result = $apiInstance->updateParnerRisk($partner_id, $partner_risk_update);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling TeendkApi->updateParnerRisk: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnerTaskApi->updateParnerRisk: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -211,7 +211,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\TeendkApi(
+$apiInstance = new Omisai\Identigo\Api\PartnerTaskApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -224,7 +224,7 @@ try {
     $result = $apiInstance->updateParnerTtny($partner_id, $partner_ttny_update);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling TeendkApi->updateParnerTtny: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnerTaskApi->updateParnerTtny: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
