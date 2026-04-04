@@ -1,4 +1,4 @@
-# Omisai\Identigo\GyfelekApi
+# Omisai\Identigo\PartnerApi
 
 
 
@@ -6,12 +6,12 @@ All URIs are relative to https://api.identigo.hu, except if the operation define
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**getPartnerChecksum()**](GyfelekApi.md#getPartnerChecksum) | **GET** /v1/partners/changes | Ügyfél checksum lekérdezések a megadott időintervallumok között. Amennyiben nincsen megadva kezdő és vég dátum, az intervallum tegnap-ma lesz. |
-| [**getPartners()**](GyfelekApi.md#getPartners) | **GET** /v1/partners | Ügyféllista lekérdezése |
-| [**getPartnersById()**](GyfelekApi.md#getPartnersById) | **GET** /v1/partners/{partner-id} | Ügyfél adatainak lekérdezése. |
-| [**insertPartner()**](GyfelekApi.md#insertPartner) | **POST** /v1/partners | Ügyfél létrehozása |
-| [**modifyPartner()**](GyfelekApi.md#modifyPartner) | **PUT** /v1/partners/{partner-id} | Ügyfél módosítása |
-| [**removePartnerById()**](GyfelekApi.md#removePartnerById) | **DELETE** /v1/partners/{partner-id} | Ügyfél és az adatok törlése, feltöltött dokumentumok és logok. |
+| [**getPartnerChecksum()**](PartnerApi.md#getPartnerChecksum) | **GET** /v1/partners/changes | Ügyfél checksum lekérdezések a megadott időintervallumok között. Amennyiben nincsen megadva kezdő és vég dátum, az intervallum tegnap-ma lesz. |
+| [**getPartners()**](PartnerApi.md#getPartners) | **GET** /v1/partners | Ügyféllista lekérdezése |
+| [**getPartnersById()**](PartnerApi.md#getPartnersById) | **GET** /v1/partners/{partner-id} | Ügyfél adatainak lekérdezése. |
+| [**insertPartner()**](PartnerApi.md#insertPartner) | **POST** /v1/partners | Ügyfél létrehozása |
+| [**modifyPartner()**](PartnerApi.md#modifyPartner) | **PUT** /v1/partners/{partner-id} | Ügyfél módosítása |
+| [**removePartnerById()**](PartnerApi.md#removePartnerById) | **DELETE** /v1/partners/{partner-id} | Ügyfél és az adatok törlése, feltöltött dokumentumok és logok. |
 
 
 ## `getPartnerChecksum()`
@@ -33,13 +33,13 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\GyfelekApi(
+$apiInstance = new Omisai\Identigo\Api\PartnerApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
     $config
 );
-$filter = 'filter_example'; // string | A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott ügyfelekkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés.
+$filter = 'filter_example'; // string | A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott üPartnerkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés.
 $start = 2021-12-01; // string | Keresés ettől a dátumtól (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a tegnapi nap lesz az alapértelmezett dátum.
 $end = 2030-12-01; // string | Keresés eddig a dátumig (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a mai nap lesz az alapértelmezett dátum.
 $page = 1; // int | Lekérdezni kívánt oldal, oldalanként 1000 találat
@@ -48,7 +48,7 @@ try {
     $result = $apiInstance->getPartnerChecksum($filter, $start, $end, $page);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling GyfelekApi->getPartnerChecksum: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnerApi->getPartnerChecksum: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -56,7 +56,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **filter** | **string**| A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott ügyfelekkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés. | [optional] |
+| **filter** | **string**| A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott üPartnerkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés. | [optional] |
 | **start** | **string**| Keresés ettől a dátumtól (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a tegnapi nap lesz az alapértelmezett dátum. | [optional] |
 | **end** | **string**| Keresés eddig a dátumig (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a mai nap lesz az alapértelmezett dátum. | [optional] |
 | **page** | **int**| Lekérdezni kívánt oldal, oldalanként 1000 találat | [optional] |
@@ -97,7 +97,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\GyfelekApi(
+$apiInstance = new Omisai\Identigo\Api\PartnerApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -113,7 +113,7 @@ try {
     $result = $apiInstance->getPartners($with_persons, $type, $status, $order, $page);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling GyfelekApi->getPartners: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnerApi->getPartners: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -163,7 +163,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\GyfelekApi(
+$apiInstance = new Omisai\Identigo\Api\PartnerApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -176,7 +176,7 @@ try {
     $result = $apiInstance->getPartnersById($partner_id, $with_persons);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling GyfelekApi->getPartnersById: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnerApi->getPartnersById: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -225,7 +225,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\GyfelekApi(
+$apiInstance = new Omisai\Identigo\Api\PartnerApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -237,7 +237,7 @@ try {
     $result = $apiInstance->insertPartner($partner_insert);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling GyfelekApi->insertPartner: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnerApi->insertPartner: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -285,7 +285,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\GyfelekApi(
+$apiInstance = new Omisai\Identigo\Api\PartnerApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -298,7 +298,7 @@ try {
     $result = $apiInstance->modifyPartner($partner_id, $partner_update);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling GyfelekApi->modifyPartner: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnerApi->modifyPartner: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -345,7 +345,7 @@ require_once(__DIR__ . '/vendor/autoload.php');
 $config = Omisai\Identigo\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new Omisai\Identigo\Api\GyfelekApi(
+$apiInstance = new Omisai\Identigo\Api\PartnerApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -357,7 +357,7 @@ try {
     $result = $apiInstance->removePartnerById($partner_id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling GyfelekApi->removePartnerById: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling PartnerApi->removePartnerById: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

@@ -16,15 +16,15 @@ use Omisai\Identigo\Configuration;
 use Omisai\Identigo\HeaderSelector;
 use Omisai\Identigo\Model\Checksum;
 use Omisai\Identigo\Model\Partner;
+use Omisai\Identigo\Model\PartnerByIdResponse;
 use Omisai\Identigo\Model\PartnerInsert;
 use Omisai\Identigo\Model\PartnerUpdate;
-use Omisai\Identigo\Model\PartnerByIdResponse;
 use Omisai\Identigo\Model\ValidationError;
 use Omisai\Identigo\ObjectSerializer;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 
-class GyfelekApi
+class PartnerApi
 {
     /**
      * @var ClientInterface
@@ -120,7 +120,7 @@ class GyfelekApi
      *
      * Ügyfél checksum lekérdezések a megadott időintervallumok között. Amennyiben nincsen megadva kezdő és vég dátum, az intervallum tegnap-ma lesz.
      *
-     * @param  string|null  $filter  A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott ügyfelekkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés. (optional)
+     * @param  string|null  $filter  A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott üPartnerkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés. (optional)
      * @param  string|null  $start  Keresés ettől a dátumtól (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a tegnapi nap lesz az alapértelmezett dátum. (optional)
      * @param  string|null  $end  Keresés eddig a dátumig (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a mai nap lesz az alapértelmezett dátum. (optional)
      * @param  int|null  $page  Lekérdezni kívánt oldal, oldalanként 1000 találat (optional)
@@ -142,7 +142,7 @@ class GyfelekApi
      *
      * Ügyfél checksum lekérdezések a megadott időintervallumok között. Amennyiben nincsen megadva kezdő és vég dátum, az intervallum tegnap-ma lesz.
      *
-     * @param  string|null  $filter  A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott ügyfelekkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés. (optional)
+     * @param  string|null  $filter  A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott üPartnerkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés. (optional)
      * @param  string|null  $start  Keresés ettől a dátumtól (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a tegnapi nap lesz az alapértelmezett dátum. (optional)
      * @param  string|null  $end  Keresés eddig a dátumig (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a mai nap lesz az alapértelmezett dátum. (optional)
      * @param  int|null  $page  Lekérdezni kívánt oldal, oldalanként 1000 találat (optional)
@@ -240,7 +240,7 @@ class GyfelekApi
      *
      * Ügyfél checksum lekérdezések a megadott időintervallumok között. Amennyiben nincsen megadva kezdő és vég dátum, az intervallum tegnap-ma lesz.
      *
-     * @param  string|null  $filter  A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott ügyfelekkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés. (optional)
+     * @param  string|null  $filter  A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott üPartnerkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés. (optional)
      * @param  string|null  $start  Keresés ettől a dátumtól (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a tegnapi nap lesz az alapértelmezett dátum. (optional)
      * @param  string|null  $end  Keresés eddig a dátumig (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a mai nap lesz az alapértelmezett dátum. (optional)
      * @param  int|null  $page  Lekérdezni kívánt oldal, oldalanként 1000 találat (optional)
@@ -264,7 +264,7 @@ class GyfelekApi
      *
      * Ügyfél checksum lekérdezések a megadott időintervallumok között. Amennyiben nincsen megadva kezdő és vég dátum, az intervallum tegnap-ma lesz.
      *
-     * @param  string|null  $filter  A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott ügyfelekkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés. (optional)
+     * @param  string|null  $filter  A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott üPartnerkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés. (optional)
      * @param  string|null  $start  Keresés ettől a dátumtól (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a tegnapi nap lesz az alapértelmezett dátum. (optional)
      * @param  string|null  $end  Keresés eddig a dátumig (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a mai nap lesz az alapértelmezett dátum. (optional)
      * @param  int|null  $page  Lekérdezni kívánt oldal, oldalanként 1000 találat (optional)
@@ -317,7 +317,7 @@ class GyfelekApi
     /**
      * Create request for operation 'getPartnerChecksum'
      *
-     * @param  string|null  $filter  A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott ügyfelekkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés. (optional)
+     * @param  string|null  $filter  A keresés milyen típusokra térjen ki. Csak a törölt, módosított vagy hozzáadott üPartnerkel tér vissza. Szűrő nélkül mind a 3 típusra érvényes lesz a keresés. (optional)
      * @param  string|null  $start  Keresés ettől a dátumtól (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a tegnapi nap lesz az alapértelmezett dátum. (optional)
      * @param  string|null  $end  Keresés eddig a dátumig (a megadott dátum is beletartozik a keresésbe). Ha nincs megadva az érték akkor a mai nap lesz az alapértelmezett dátum. (optional)
      * @param  int|null  $page  Lekérdezni kívánt oldal, oldalanként 1000 találat (optional)
@@ -1613,7 +1613,7 @@ class GyfelekApi
      * @param  string  $partner_id  Ügyfél azonosító (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['removePartnerById'] to see the possible values for this operation
      *
-    * @return PartnerByIdResponse
+     * @return PartnerByIdResponse
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */
@@ -1632,7 +1632,7 @@ class GyfelekApi
      * @param  string  $partner_id  Ügyfél azonosító (required)
      * @param  string  $contentType  The value for the Content-Type header. Check self::contentTypes['removePartnerById'] to see the possible values for this operation
      *
-    * @return array of \OpenAPI\Client\Model\PartnerByIdResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\PartnerByIdResponse, HTTP status code, HTTP response headers (array of strings)
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      */
@@ -1739,7 +1739,7 @@ class GyfelekApi
      */
     public function removePartnerByIdAsyncWithHttpInfo($partner_id, string $contentType = self::contentTypes['removePartnerById'][0])
     {
-            $returnType = '\Omisai\Identigo\Model\PartnerByIdResponse';
+        $returnType = '\Omisai\Identigo\Model\PartnerByIdResponse';
         $request = $this->removePartnerByIdRequest($partner_id, $contentType);
 
         return $this->client
