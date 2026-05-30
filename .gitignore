@@ -4,3 +4,4 @@ composer.lock
 AGENTS.md
 /.agents
 .phpunit.cache
+.env
