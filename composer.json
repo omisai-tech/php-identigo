@@ -38,7 +38,7 @@
     },
     "require": {
         "php": "^8.1",
-        "guzzlehttp/guzzle": "^7.0"
+        "guzzlehttp/guzzle": "^8.1"
     },
     "scripts": {
         "test": "pest --colors=always",
